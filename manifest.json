@@ -1,0 +1,30 @@
+
+{
+  "id": "./",
+  "name": "Legendary Lovers — Ultimate Edition",
+  "short_name": "Legendary Lovers",
+  "description": "Um espaço partilhado, uma história de dois.",
+  "lang": "pt",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10091f",
+  "theme_color": "#10091f",
+  "categories": [
+    "lifestyle",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
