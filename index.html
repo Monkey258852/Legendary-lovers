@@ -7955,6 +7955,44 @@ notify('As sessões dos outros dispositivos foram terminadas. ♡');
 
 });
 
+// ===== TERMINAR SESSÃO PELO PERFIL =====
+
+const signOutProfile = $('signOutProfile');
+
+signOutProfile?.addEventListener('click', async () => {
+
+    signOutProfile.disabled = true;
+    signOutProfile.textContent = 'A terminar sessão...';
+
+    try {
+
+        const { error } = await supabaseClient.auth.signOut({
+            scope: 'local'
+        });
+
+        if (error) throw error;
+
+        isLoggedIn = false;
+
+        showPage('intro');
+
+        notify('Sessão terminada com sucesso. ♡');
+
+    } catch (error) {
+
+        console.error('Erro ao terminar sessão:', error);
+
+        notify('Não foi possível terminar sessão: ' + error.message);
+
+    } finally {
+
+        signOutProfile.disabled = false;
+        signOutProfile.textContent = 'Terminar sessão';
+
+    }
+
+});
+
 saveCoupleProfile.addEventListener('click', async () => {
     const coupleName = editCoupleName.value.trim();
     const biography = editCoupleBiography.value.trim();
