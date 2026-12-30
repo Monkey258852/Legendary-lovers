@@ -1055,6 +1055,199 @@ footer{text-align:center;color:#bcaebe;font-size:.75rem;margin-top:20px}
     line-height: 1.5;
 }
 
+/* ===== BIRTHDAY SURPRISE ===== */
+
+.birthday-panel {
+    text-align: center;
+    overflow: hidden;
+}
+
+#birthdayStage {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 25px 10px;
+}
+
+.birthday-gift-button {
+    border: 0;
+    background: transparent;
+    font-size: clamp(90px, 20vw, 150px);
+    cursor: pointer;
+    filter: drop-shadow(0 0 18px rgba(255, 79, 145, .55));
+    animation: birthdayGiftFloat 1.5s ease-in-out infinite;
+}
+
+@keyframes birthdayGiftFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(5deg);
+    }
+}
+
+#birthdayCounter {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(75px, 18vw, 130px);
+    font-weight: bold;
+    color: #ff78b7;
+    text-shadow: 0 0 15px #ff4f91, 0 0 35px #ff4f91;
+}
+
+#birthdayLetter {
+    width: 100%;
+    max-width: 650px;
+    padding: 25px;
+    text-align: left;
+    border: 1px solid rgba(255, 120, 183, .35);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .045);
+    box-shadow: 0 0 30px rgba(255, 79, 145, .12);
+}
+
+#birthdayLetter h2 {
+    text-align: center;
+    color: #ff91c4;
+    margin-bottom: 22px;
+}
+
+#birthdayLetterContent {
+    white-space: pre-wrap;
+    line-height: 1.9;
+    font-size: 1rem;
+}
+
+/* ===== CURSOR LUMINOSO DA CARTA ===== */
+
+#birthdayLetterContent.typing::after {
+    content: "▋";
+    display: inline-block;
+    color: #ff78b7;
+    margin-left: 3px;
+    text-shadow:
+        0 0 6px #ff4f91,
+        0 0 14px #ff4f91;
+    animation: birthdayCursorBlink 0.8s steps(2, start) infinite;
+}
+
+@keyframes birthdayCursorBlink {
+    to {
+        visibility: hidden;
+    }
+}
+
+#birthdayFinale {
+    position: relative;
+    width: 100%;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#birthdayFinale canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#birthdayFinale h1,
+#birthdayFinale p {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+#birthdayFinale h1 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 9vw, 76px);
+    text-shadow:
+        0 0 8px #fff,
+        0 0 20px #ff4f91,
+        0 0 45px #ff4f91;
+}
+
+#birthdayFinale p {
+    color: #ffd2e6;
+    font-size: clamp(20px, 5vw, 30px);
+    text-shadow: 0 0 15px #ff4f91;
+}
+
+/* ===== ANIMATIONS GALLERY ===== */
+
+.animations-panel {
+    text-align: center;
+}
+
+.animations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.animation-card {
+    padding: 15px;
+    border: 1px solid rgba(255, 120, 183, .3);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .045);
+    text-align: left;
+}
+
+.animation-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 13px;
+}
+
+/* ===== CAPA PROVISÓRIA DAS ANIMAÇÕES ===== */
+
+.animation-cover-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 13px;
+    font-size: 65px;
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 120, 183, .25),
+            rgba(35, 15, 55, .95)
+        );
+    box-shadow: inset 0 0 25px rgba(255, 120, 183, .15);
+}
+
+.animation-card h3 {
+    color: #ff91c4;
+    margin: 8px 0;
+}
+
+.animation-card p {
+    opacity: .75;
+    font-size: .9rem;
+}
+
+.animation-card button {
+    width: 100%;
+    margin-top: 12px;
+}
+
 </style>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#10091f">
@@ -1264,13 +1457,13 @@ footer{text-align:center;color:#bcaebe;font-size:.75rem;margin-top:20px}
  <div class="eyebrow">✦ escolhe o teu caminho ✦</div><h2>O nosso pequeno universo</h2>
  <p class="intro-note">Explora cada capítulo ao teu ritmo. Também podes visitar a galeria e escolher a banda sonora.</p>
  <div class="menu-grid" id="chapterMenu">
-  <button class="menu-card" data-go="1"><strong>01 · A story of little moments</strong><span>O começo de tudo</span></button>
-  <button class="menu-card" data-go="2"><strong>02 · My little version</strong><span>A história do outro lado</span></button>
-  <button class="menu-card" data-go="3"><strong>03 · The words I finally said</strong><span>Palavras que finalmente saíram</span></button>
-  <button class="menu-card" data-go="4"><strong>04 · What I like in you</strong><span>Pequenos detalhes especiais</span></button>
-  <button class="menu-card" data-go="5"><strong>05 · A promise to remember</strong><span>Uma promessa para recordar</span></button>
-  <button class="menu-card" data-go="gallery"><strong>♡ A nossa galeria</strong><span>Adicionar e rever fotografias</span></button>
-  <button class="menu-card" data-go="music"><strong>♪ A nossa música</strong><span>Adicionar várias músicas</span></button>
+  <button class="menu-card" data-go="1"><strong>01 • A story of little moments</strong><span>O começo de tudo</span></button>
+  <button class="menu-card" data-go="2"><strong>02 • My little version</strong><span>A história do outro lado</span></button>
+  <button class="menu-card" data-go="3"><strong>03 • The words I finally said</strong><span>Palavras que finalmente saíram</span></button>
+  <button class="menu-card" data-go="4"><strong>04 • What I like in you</strong><span>Pequenos detalhes especiais</span></button>
+  <button class="menu-card" data-go="5"><strong>05 • A promise to remember</strong><span>Uma promessa para recordar</span></button>
+  <button class="menu-card" data-go="gallery"><strong>♡ Our Gallery</strong><span>Adicionar e rever fotografias</span></button>
+  <button class="menu-card" data-go="music"><strong>♪ Our Musics</strong><span>Adicionar várias músicas</span></button>
   <button class="menu-card" data-go="specialDays">
     <strong>♡ OUR SPECIAL DAYS</strong>
     <span>Datas especiais e memórias que guardamos</span>
@@ -1281,135 +1474,154 @@ footer{text-align:center;color:#bcaebe;font-size:.75rem;margin-top:20px}
 </button>
 <button class="menu-card" data-go="packages">
   <strong>♡ Packages</strong>
-  <span>Official Emotional Support Services</span>
+  <span>Serviços Oficiais de Apoio Emocional</span>
+</button>
+<button
+    class="menu-card"
+    data-go="birthday"
+    id="birthdayMenuCard"
+    hidden
+>
+
+    <strong>🎁 A Special Surprise</strong>
+
+    <span>Uma surpresa preparada especialmente para hoje ♡</span>
+
+</button>
+<button class="menu-card" data-go="animations">
+
+    <strong>✦ Animations</strong>
+
+    <span>As nossas recordações animadas</span>
+
 </button>
  </div>
  <div class="actions"><button class="btn secondary" id="menuHome">← Ecrã inicial</button><button class="btn" id="continueBtn">Continuar história →</button></div>
 </div></section>
 <section class="chapter" data-page="1"><div class="panel">
- <div class="panel">
-  <div class="chapter-head"><div><div class="eyebrow">Capítulo um</div><h2>A story of little moments</h2></div><span class="chapter-no">01 / 05</span></div>
-  <div class="story" id="story-1">
-   <p>— e se eu te contasse que:</p>
-   <p>Vocês vão se conhecer na sexta classe por uma amiga sua que era colega dele...</p>
-   <p>Vão se tornar amigos na sétima classe, mas não tão próximos...</p>
-   <p>A sétima vai terminar e vocês não vão se ver por 3 anos...</p>
-   <p>Até que vocês vão voltar a se rever e vão estudar na mesma escola...</p>
-   <p>Vão fazer mesma actividade extracurricular</p>
-   <p>Vocês vão se saudar como pessoas que se conhecem</p>
-   <p>Ele vai ficar contigo quando você for sentar sozinha na hora de almoço e te ouvir tocar e cantar</p>
-   <p>Vocês vão trocar o número um do outro porque você vai achar uma foto no celular dele e você vai querer mandar essa foto para si</p>
-   <p>Vocês vão continuar a ficar juntos no almoço e no intervalo e você só vai lhe ver como um amigo com gostos em comum</p>
-   <p>Vossas conversas vão girar em torno de "animes" e músicas</p>
-   <p>Depois vocês vão começar a sentar juntos lá atrás na aula de guitarra</p>
-   <p>Depois ele vai começar a te acompanhar até onde sua amiga estuda</p>
-   <p>Depois pessoas vão começar a dizer que vocês os dois estão juntos e você vai olhar isso como uma provocação das pessoas</p>
-   <p>Depois você vai passar por uns dilemas com suas amigas e ele vai estar aí para te ajudar mesmo sem saber</p>
-   <p>Você vai começar a ficar muiiiiiito próxima dele e vai considerar ele um ótimo amigo</p>
-   <p>Você vai perceber que ele gosta de ti, mas vai guardar para si mesma com medo da vossa amizade acabar porque achava que não gostava dele do mesmo jeito</p>
-   <p>Você vai ficar preocupada com ele se confessar para ti por conta das pessoas e vai começar o evitar para fazer ele "parar de gostar de si"</p>
-   <p>Vai tentar dizer indirectamente para ele que não que você amizade acaba</p>
-   <p>Vai falhar e vai falar com sua professora (já sabia de tudo desde o início) e professor eles vão te aconselhar a dizer</p>
-   <p>Vai fazer um texto expositivo argumentativo acerca da vossa situação e ler na sala e todos vão confundir com o seu outro amigo, mas algumas pessoas vão saber de quem se trata</p>
-   <p>No mesmo dia vai falar directamente com ele acerca disso e ele vai te tranquilizar e dizer que vocês vão continuar a ser amigos</p>
-   <p>Você vai viver feliz com isso, mas quanto mais o tempo passar você vai perceber o fucking inevitável que você tentava ignorar</p>
-   <p>Seus amigos vão começar a te berrar para confessar seus sentimentos e te ignorar por não o fazeres</p>
-   <p>Você não vai conseguir falar em palavras mas vai demostrar sempre que pode que gosta dele do mesmo jeito</p>
-   <p>Você vai esperar que ele te convide para o baile</p><p>Ele vai te convidar😑</p>
-   <p>Você vai sofrer bullying da sua professora por ser shy e "ciumenta"</p>
-   <p>Você vai começar a observar as amizades dele como algo não tão bom...</p><p>Mas vai respeitar, né, fazer oque?😑</p>
-   <p>Wuaaa, você vai deixar transparecer mais os seus sentimentos, tanto para ele quanto para seus amigos, não vai negar mais</p>
-   <p>E acho que é só isso, legendary lovers...</p>
-  </div>
-  <div class="actions"><button class="btn secondary prevBtn">← Início</button><button class="btn nextBtn">Continuar →</button></div>
- </div>
+ <div class="panel">
+  <div class="chapter-head"><div><div class="eyebrow">Capítulo um</div><h2>A story of little moments</h2></div><span class="chapter-no">01 / 05</span></div>
+  <div class="story" id="story-1">
+   <p>— e se eu te contasse que:</p>
+   <p>Vocês vão se conhecer na sexta classe por uma amiga sua que era colega dele...</p>
+   <p>Vão se tornar amigos na sétima classe, mas não tão próximos...</p>
+   <p>A sétima vai terminar e vocês não vão se ver por 3 anos...</p>
+   <p>Até que vocês vão voltar a se rever e vão estudar na mesma escola...</p>
+   <p>Vão fazer mesma actividade extracurricular</p>
+   <p>Vocês vão se saudar como pessoas que se conhecem</p>
+   <p>Ele vai ficar contigo quando você for sentar sozinha na hora de almoço e te ouvir tocar e cantar</p>
+   <p>Vocês vão trocar o número um do outro porque você vai achar uma foto no celular dele e você vai querer mandar essa foto para si</p>
+   <p>Vocês vão continuar a ficar juntos no almoço e no intervalo e você só vai lhe ver como um amigo com gostos em comum</p>
+   <p>Vossas conversas vão girar em torno de "animes" e músicas</p>
+   <p>Depois vocês vão começar a sentar juntos lá atrás na aula de guitarra</p>
+   <p>Depois ele vai começar a te acompanhar até onde sua amiga estuda</p>
+   <p>Depois pessoas vão começar a dizer que vocês os dois estão juntos e você vai olhar isso como uma provocação das pessoas</p>
+   <p>Depois você vai passar por uns dilemas com suas amigas e ele vai estar aí para te ajudar mesmo sem saber</p>
+   <p>Você vai começar a ficar muiiiiiito próxima dele e vai considerar ele um ótimo amigo</p>
+   <p>Você vai perceber que ele gosta de ti, mas vai guardar para si mesma com medo da vossa amizade acabar porque achava que não gostava dele do mesmo jeito</p>
+   <p>Você vai ficar preocupada com ele se confessar para ti por conta das pessoas e vai começar o evitar para fazer ele "parar de gostar de si"</p>
+   <p>Vai tentar dizer indirectamente para ele que não que você amizade acaba</p>
+   <p>Vai falhar e vai falar com sua professora (já sabia de tudo desde o início) e professor eles vão te aconselhar a dizer</p>
+   <p>Vai fazer um texto expositivo argumentativo acerca da vossa situação e ler na sala e todos vão confundir com o seu outro amigo, mas algumas pessoas vão saber de quem se trata</p>
+   <p>No mesmo dia vai falar directamente com ele acerca disso e ele vai te tranquilizar e dizer que vocês vão continuar a ser amigos</p>
+   <p>Você vai viver feliz com isso, mas quanto mais o tempo passar você vai perceber o fucking inevitável que você tentava ignorar</p>
+   <p>Seus amigos vão começar a te berrar para confessar seus sentimentos e te ignorar por não o fazeres</p>
+   <p>Você não vai conseguir falar em palavras mas vai demostrar sempre que pode que gosta dele do mesmo jeito</p>
+   <p>Você vai esperar que ele te convide para o baile</p><p>Ele vai te convidar😑</p>
+   <p>Você vai sofrer bullying da sua professora por ser shy e "ciumenta"</p>
+   <p>Você vai começar a observar as amizades dele como algo não tão bom...</p><p>Mas vai respeitar, né, fazer oque?😑</p>
+   <p>Wuaaa, você vai deixar transparecer mais os seus sentimentos, tanto para ele quanto para seus amigos, não vai negar mais</p>
+   <p>E acho que é só isso, legendary lovers...</p>
+  </div>
+  <div class="actions"><button class="btn secondary prevBtn">← Início</button><button class="btn nextBtn">Continuar →</button></div>
+ </div>
 </div></section>
 <section class="chapter" data-page="2"><div class="panel">
- <div class="panel">
-  <div class="chapter-head"><div><div class="eyebrow">Capítulo dois</div><h2>My little version... 💜😮💨</h2></div><span class="chapter-no">02 / 05</span></div>
-  <div class="story" id="story-2">
-   <p>My little version... :</p>
-   <p>Vcs vão se conhecer na sexta classe dunada, porque ela era amiga de suas colegas</p>
-   <p>O ano termina e vc encontra ela no ano seguinte na escola, mas dessa vez um pouco mais próximos</p>
-   <p>Durante o ano vcs conversavam em grupo e se contavam histórias sem noção que vós faziam rir</p>
-   <p>O ano termina e vcs não se falam por 3 anos...</p>
-   <p>Até que vcs se encontram denovo na mesma escola que acabava de abrir</p>
-   <p>Fazem a mesma actividade extracurricular</p><p>Vcs se saúdam de vez em quando e conversam as vezes</p>
-   <p>Até que vc percebe que ela fica bastante sozinha durante o intervalo e decide ficar com ela</p>
-   <p>De princípio ela mandava vc embora ou ti ignorava até que começou a habituar-se consigo</p>
-   <p>Na aula de guitarra ela pede seu telefone pra ver umas fts e ela se manda do whatsapp, e grava o seu número no celular dela</p>
-   <p>Mas vc não gravou porque achou que ela não havia gravado o seu, até que um outro dia ela pede deu telefone denovo e grava o número dela e ti chama de falso</p>
-   <p>Vcs continuam juntos no almoço e tu percebes que ela é muito estranha e fala coisas aleatórias e sem sentido</p>
-   <p>Durante as aulas de guitarra e as vezes no almoço vcs ficam falando sobre animes e musicas</p>
-   <p>Vc começa a achar que gosta dela, mas depois acha que ela gosta de um amigo dela de quem ela sempre falava aleatoriamente</p>
-   <p>Depois começam a sentar juntos lá atrás nas aulas de guitarra</p>
-   <p>Depois tu voltas ao normal, e começas a acompanhar ela até na 29</p>
-   <p>Tu continuas achar que ela gostava desse tal amigo dela, até que um dia enquanto vcs conversavam no whatsapp vc diz coisas a ela que vc percebeu sem se aperceber que havia se aperecebido</p>
-   <p>(ficas a parecer muito atento pra ela)</p><p>Depois começam a surgir rumores deque vcs estão juntos e vc ignora tudo</p>
-   <p>E pouco a pouco vc vai começar a entender as coisas aleatórias que ela fala e faz</p>
-   <p>Vc vai começar a considerar ela uma grande amiga e seu amigos vão começar a ti provocar por causa da vossa relação</p>
-   <p>Vc vai perceber que ela mudou a forma de agir consigo e começa a pensar em se afastar dela</p>
-   <p>Vc vai perceber que ela quer falar algo consigo mas não sabes uque pode ser</p>
-   <p>Ela vai começar a ti contar histórias de outras amizades dela enquanto voltam pra casa juntos</p>
-   <p>Em um desses dias ela decide finalmente falar oque a incomodava e enquanto ela fala vc percebe que gosta dela</p>
-   <p>Vc pensa em guardar pra si, mas decide infrentar seus sentimentos e falar pra ela, ela fica bugada e vc promete que vossa amizade não ia acabar por causa de sentimentos românticos</p>
-   <p>Enquanto o tempo passa vc percebe que está mudando a forma como fala, reage e fica consigo</p>
-   <p>Vcs param de ficar muito tempo juntos na hora de almoço (não sei porque, me esqueci)</p>
-   <p>Ela começa a práticar com outro colega dela e vc fica um pouco triste porque parou de práticar com ela</p>
-   <p>Tempos depois ela muda o lugar onde ficava e tu voltas a ficar o intervalo com ela</p>
-   <p>Depois vc percebe que ela gostava de si, mas continua fingindo que não sabia nada</p>
-   <p>Vc convida ela para o baile e ela aceita, e vcs já estão muito próximos um do outro</p>
-   <p>Seus amigos ficam achando que vcs estão namorando e começam a ti provocar por isso</p>
-   <p>Ela fiz que ti ama mas tu levas nas brincadeiras porque ela é muito brincalhona as vezes e ela começa a ti enviar reels muito estranhos e tu percebes que realmente gostas muito muito mais dela que ela também gostava de si</p>
-   <p>Tu dizes que a amas e ela diz que também</p><p>Tu percebes que ela é ciumenta e influênciavel pela sua versão mais velha....</p>
-   <p>💜💜💜😮💨😮💨😮💨</p>
-  </div>
-  <div class="actions"><button class="btn secondary prevBtn">← Voltar</button><button class="btn nextBtn">Continuar →</button></div>
- </div>
+ <div class="panel">
+  <div class="chapter-head"><div><div class="eyebrow">Capítulo dois</div><h2>My little version... 💜😮💨</h2></div><span class="chapter-no">02 / 05</span></div>
+  <div class="story" id="story-2">
+   <p>My little version... :</p>
+   <p>Vcs vão se conhecer na sexta classe dunada, porque ela era amiga de suas colegas</p>
+   <p>O ano termina e vc encontra ela no ano seguinte na escola, mas dessa vez um pouco mais próximos</p>
+   <p>Durante o ano vcs conversavam em grupo e se contavam histórias sem noção que vós faziam rir</p>
+   <p>O ano termina e vcs não se falam por 3 anos...</p>
+   <p>Até que vcs se encontram denovo na mesma escola que acabava de abrir</p>
+   <p>Fazem a mesma actividade extracurricular</p><p>Vcs se saúdam de vez em quando e conversam as vezes</p>
+   <p>Até que vc percebe que ela fica bastante sozinha durante o intervalo e decide ficar com ela</p>
+   <p>De princípio ela mandava vc embora ou ti ignorava até que começou a habituar-se consigo</p>
+   <p>Na aula de guitarra ela pede seu telefone pra ver umas fts e ela se manda do whatsapp, e grava o seu número no celular dela</p>
+   <p>Mas vc não gravou porque achou que ela não havia gravado o seu, até que um outro dia ela pede deu telefone denovo e grava o número dela e ti chama de falso</p>
+   <p>Vcs continuam juntos no almoço e tu percebes que ela é muito estranha e fala coisas aleatórias e sem sentido</p>
+   <p>Durante as aulas de guitarra e as vezes no almoço vcs ficam falando sobre animes e musicas</p>
+   <p>Vc começa a achar que gosta dela, mas depois acha que ela gosta de um amigo dela de quem ela sempre falava aleatoriamente</p>
+   <p>Depois começam a sentar juntos lá atrás nas aulas de guitarra</p>
+   <p>Depois tu voltas ao normal, e começas a acompanhar ela até na 29</p>
+   <p>Tu continuas achar que ela gostava desse tal amigo dela, até que um dia enquanto vcs conversavam no whatsapp vc diz coisas a ela que vc percebeu sem se aperceber que havia se aperecebido</p>
+   <p>(ficas a parecer muito atento pra ela)</p><p>Depois começam a surgir rumores deque vcs estão juntos e vc ignora tudo</p>
+   <p>E pouco a pouco vc vai começar a entender as coisas aleatórias que ela fala e faz</p>
+   <p>Vc vai começar a considerar ela uma grande amiga e seu amigos vão começar a ti provocar por causa da vossa relação</p>
+   <p>Vc vai perceber que ela mudou a forma de agir consigo e começa a pensar em se afastar dela</p>
+   <p>Vc vai perceber que ela quer falar algo consigo mas não sabes uque pode ser</p>
+   <p>Ela vai começar a ti contar histórias de outras amizades dela enquanto voltam pra casa juntos</p>
+   <p>Em um desses dias ela decide finalmente falar oque a incomodava e enquanto ela fala vc percebe que gosta dela</p>
+   <p>Vc pensa em guardar pra si, mas decide infrentar seus sentimentos e falar pra ela, ela fica bugada e vc promete que vossa amizade não ia acabar por causa de sentimentos românticos</p>
+   <p>Enquanto o tempo passa vc percebe que está mudando a forma como fala, reage e fica consigo</p>
+   <p>Vcs param de ficar muito tempo juntos na hora de almoço (não sei porque, me esqueci)</p>
+   <p>Ela começa a práticar com outro colega dela e vc fica um pouco triste porque parou de práticar com ela</p>
+   <p>Tempos depois ela muda o lugar onde ficava e tu voltas a ficar o intervalo com ela</p>
+   <p>Depois vc percebe que ela gostava de si, mas continua fingindo que não sabia nada</p>
+   <p>Vc convida ela para o baile e ela aceita, e vcs já estão muito próximos um do outro</p>
+   <p>Seus amigos ficam achando que vcs estão namorando e começam a ti provocar por isso</p>
+   <p>Ela fiz que ti ama mas tu levas nas brincadeiras porque ela é muito brincalhona as vezes e ela começa a ti enviar reels muito estranhos e tu percebes que realmente gostas muito muito mais dela que ela também gostava de si</p>
+   <p>Tu dizes que a amas e ela diz que também</p><p>Tu percebes que ela é ciumenta e influênciavel pela sua versão mais velha....</p>
+   <p>💜💜💜😮💨😮💨😮💨</p>
+  </div>
+  <div class="actions"><button class="btn secondary prevBtn">← Voltar</button><button class="btn nextBtn">Continuar →</button></div>
+ </div>
 </div></section>
 <section class="chapter" data-page="3"><div class="panel">
- <div class="panel">
-  <div class="chapter-head"><div><div class="eyebrow">Capítulo três</div><h2>The words I finally said</h2></div><span class="chapter-no">03 / 05</span></div>
-  <div class="story" id="story-3">
-   <p>Naquele dia que eu disse que gostava de si eu nem ia fazer aquilo ou dizer aquilo mas depois de ti ouvir falar e refletir nós meus próprios pensamentos e pra ti deixar constrangida eu decidi falar...</p>
-   <p>eu realmente não sei como e nem porque eu me permite cair nesse sentimento, só sei que essa é a primeira que realmente consigo falar pra alguém os meus sentimentos e falar que amo a essa pessoa, e liricamente, essa pessoa és tu... 😮💨</p>
-  </div>
-  <div class="actions"><button class="btn secondary prevBtn">← Voltar</button><button class="btn nextBtn">Continuar →</button></div>
- </div>
+ <div class="panel">
+  <div class="chapter-head"><div><div class="eyebrow">Capítulo três</div><h2>The words I finally said</h2></div><span class="chapter-no">03 / 05</span></div>
+  <div class="story" id="story-3">
+   <p>Naquele dia que eu disse que gostava de si eu nem ia fazer aquilo ou dizer aquilo mas depois de ti ouvir falar e refletir nós meus próprios pensamentos e pra ti deixar constrangida eu decidi falar...</p>
+   <p>eu realmente não sei como e nem porque eu me permite cair nesse sentimento, só sei que essa é a primeira que realmente consigo falar pra alguém os meus sentimentos e falar que amo a essa pessoa, e liricamente, essa pessoa és tu... 😮💨</p>
+  </div>
+  <div class="actions"><button class="btn secondary prevBtn">← Voltar</button><button class="btn nextBtn">Continuar →</button></div>
+ </div>
 </div></section>
 <section class="chapter" data-page="4"><div class="panel">
- <div class="panel">
-  <div class="chapter-head"><div><div class="eyebrow">Capítulo quatro</div><h2>What I like in you</h2></div><span class="chapter-no">04 / 05</span></div>
-  <div class="story list-poem" id="story-4">
-   <p>WHAT I LIKE IN YOU</p><p>sinceramente também não sei...</p>
-   <p>são várias coisas que msm eu me perco, mas ainda é fácil dizer que</p>
-   <p>o seu sorriso</p><p>a sua alegria</p><p>o seu estar</p><p>o seu cheirinho</p><p>a sua companhia</p>
-   <p>a sua ingenuidade</p><p>o seu ciúme</p><p>e o seu abraço 🫂</p>
-   <p>são algumas das coisas que cada vez mais me fazem ti amar...</p>
-  </div>
-  <div class="actions"><button class="btn secondary prevBtn">← Voltar</button><button class="btn nextBtn">Continuar →</button></div>
- </div>
+ <div class="panel">
+  <div class="chapter-head"><div><div class="eyebrow">Capítulo quatro</div><h2>What I like in you</h2></div><span class="chapter-no">04 / 05</span></div>
+  <div class="story list-poem" id="story-4">
+   <p>WHAT I LIKE IN YOU</p><p>sinceramente também não sei...</p>
+   <p>são várias coisas que msm eu me perco, mas ainda é fácil dizer que</p>
+   <p>o seu sorriso</p><p>a sua alegria</p><p>o seu estar</p><p>o seu cheirinho</p><p>a sua companhia</p>
+   <p>a sua ingenuidade</p><p>o seu ciúme</p><p>e o seu abraço 🫂</p>
+   <p>são algumas das coisas que cada vez mais me fazem ti amar...</p>
+  </div>
+  <div class="actions"><button class="btn secondary prevBtn">← Voltar</button><button class="btn nextBtn">Continuar →</button></div>
+ </div>
 </div></section>
 <section class="chapter" data-page="5"><div class="panel">
- <div class="panel">
-  <div class="chapter-head"><div><div class="eyebrow">Capítulo cinco</div><h2>A promise to remember</h2></div><span class="chapter-no">05 / 05</span></div>
-  <div class="story" id="story-5">
+ <div class="panel">
+  <div class="chapter-head"><div><div class="eyebrow">Capítulo cinco</div><h2>A promise to remember</h2></div><span class="chapter-no">05 / 05</span></div>
+  <div class="story" id="story-5">
     <video controls width="100%" style="border-radius: 15px; display: block; margin-bottom: 20px;">
         <source src="video.mp4" type="video/mp4">O teu navegador nao suporta </video>
-   <p>Realmente tou apaixonado por si</p>
-   <p>Em um dos animes que eu mais gosto existia um casal em que a promessa de amor mais verdadeira que eles fizeram foi prometer casar quando crescerem e pra selar essa promessa eles trocaram anéis, mas isso não aconteceu, porque ela morreu, mas depois disso ela não desapareceu completamente porque com o anel que ela havia dado a ele, ela ficou e deu força para ele seguir em frente</p>
-   <p>e ele?</p>
-   <p>Hoje ele é conhecido como um dos jovens feiticeiros mais forte de todo o anime e tudo isso graças ao amor e a promessa que ele fez para ela</p>
-   <p>onde quero chegar?</p>
-   <p>essa história até pode ser fictícia porque infelizmente não estamos em um mundo onde existam feiticeiros, mas essa prova de amor pra mim foi uma das maiores que eu poderia ver e porque não me inspirar nela...ksks</p>
-  </div>
-  <div class="actions"><button class="btn secondary prevBtn">← Voltar</button><button class="btn nextBtn">Ver a surpresa final ✨</button></div>
- </div>
+   <p>Realmente tou apaixonado por si</p>
+   <p>Em um dos animes que eu mais gosto existia um casal em que a promessa de amor mais verdadeira que eles fizeram foi prometer casar quando crescerem e pra selar essa promessa eles trocaram anéis, mas isso não aconteceu, porque ela morreu, mas depois disso ela não desapareceu completamente porque com o anel que ela havia dado a ele, ela ficou e deu força para ele seguir em frente</p>
+   <p>e ele?</p>
+   <p>Hoje ele é conhecido como um dos jovens feiticeiros mais forte de todo o anime e tudo isso graças ao amor e a promessa que ele fez para ela</p>
+   <p>onde quero chegar?</p>
+   <p>essa história até pode ser fictícia porque infelizmente não estamos em um mundo onde existam feiticeiros, mas essa prova de amor pra mim foi uma das maiores que eu poderia ver e porque não me inspirar nela...ksks</p>
+  </div>
+  <div class="actions"><button class="btn secondary prevBtn">← Voltar</button><button class="btn nextBtn">Ver a surpresa final ✨</button></div>
+ </div>
 </div></section>
 
 <section class="chapter" data-page="gallery"><div class="panel">
  <div class="chapter-head"><div><div class="eyebrow">As nossas memórias</div><h2>Galeria de fotografias</h2></div></div>
- <p class="intro-note">Escolhe fotografias do teu telemóvel ou computador. Elas ficam guardadas neste navegador e neste dispositivo.</p>
+ <p class="intro-note">Adicione as fotos que desejas que sejam compartilhadas. Este é um pequeno espaço para nossas fotos.</p>
  <div class="media-tools"><label class="btn" for="photoPicker">＋ Adicionar fotografias</label><input id="photoPicker" type="file" accept="image/*" multiple></div>
  <div class="gallery-grid" id="galleryGrid"><p class="media-note">Ainda não adicionaste fotografias.</p></div>
  <div class="actions"><button class="btn secondary" data-back-menu>← Menu principal</button></div>
@@ -1532,8 +1744,7 @@ footer{text-align:center;color:#bcaebe;font-size:.75rem;margin-top:20px}
   </ul>
 
   <p class="package-signature">
-    Assinado: a tua prestadora oficial de apoio emocional,
-    vulgo namorada. ♡
+    NB: O pacote selecionado é acompanhado de respeito pelo parceiro ♡.
   </p>
 </div>
 
@@ -1668,7 +1879,7 @@ footer{text-align:center;color:#bcaebe;font-size:.75rem;margin-top:20px}
 
 <section class="chapter" data-page="music"><div class="panel">
  <div class="chapter-head"><div><div class="eyebrow">A nossa banda sonora</div><h2>Escolhe as músicas</h2></div></div>
- <p class="intro-note">Podes adicionar várias músicas, selecionar uma e reproduzi-la. Os ficheiros ficam guardados neste navegador e dispositivo.</p>
+ <p class="intro-note">Podes adicionar as musicas que nos definem. Um espaço que define os nossos gostos musicais.</p>
  <div class="media-tools"><label class="btn" for="musicPicker">＋ Adicionar músicas</label><input id="musicPicker" type="file" accept="audio/*" multiple></div>
  <div class="player-row"><select id="musicSelect" aria-label="Escolher música"><option value="">Nenhuma música adicionada</option></select><button class="btn" id="playSelected">▶ Tocar</button><button class="btn secondary" id="stopSelected">Ⅱ Parar</button></div>
  <audio id="playlistAudio" controls style="width:100%"></audio>
@@ -1707,14 +1918,117 @@ footer{text-align:center;color:#bcaebe;font-size:.75rem;margin-top:20px}
 
     </div>
 </section>
+<!-- ===== BIRTHDAY SURPRISE ===== -->
+
+<section class="chapter" data-page="birthday">
+
+    <div class="panel birthday-panel">
+
+        <div class="chapter-head">
+            <div>
+                <div class="eyebrow">
+                    ✦ today is your special day ✦
+                </div>
+
+                <h2>YOUR BIRTHDAY ♡</h2>
+            </div>
+        </div>
+
+        <div id="birthdayStage">
+
+            <div id="birthdayGiftArea">
+                <button
+                    type="button"
+                    id="birthdayGiftButton"
+                    class="birthday-gift-button"
+                >
+                    🎁
+                </button>
+            </div>
+
+            <div id="birthdayCounter" hidden>
+                <span id="birthdayCounterNumber">0</span>
+            </div>
+
+            <div id="birthdayLetter" hidden>
+                <h2>Uma carta para ti ♡</h2>
+
+                <div id="birthdayLetterContent"></div>
+
+                <button
+    id="birthdayContinueButton"
+    class="btn"
+    type="button"
+    hidden
+>
+    Ver mensagem final ✨
+</button>
+
+            </div>
+
+            <div id="birthdayFinale" hidden>
+                <canvas id="birthdayFireworksCanvas"></canvas>
+
+                <h1>JÁ SÃO 16!</h1>
+
+                <p>Feliz aniversário! ♡</p>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button class="btn secondary" data-back-menu>
+                ← Menu principal
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===== ANIMATIONS GALLERY ===== -->
+
+<section class="chapter" data-page="animations">
+
+    <div class="panel animations-panel">
+
+        <div class="chapter-head">
+            <div>
+                <div class="eyebrow">
+                    ✦ momentos que ganham vida ✦
+                </div>
+
+                <h2>ANIMATIONS ♡</h2>
+            </div>
+        </div>
+
+        <p class="intro-note">
+            Um espaço para guardar e reviver as nossas
+            animações e surpresas especiais.
+        </p>
+
+        <div
+            id="animationsGrid"
+            class="animations-grid"
+        ></div>
+
+        <div class="actions">
+            <button class="btn secondary" data-back-menu>
+                ← Menu principal
+            </button>
+        </div>
+
+    </div>
+
+</section>
 <section class="chapter" data-page="6"><div class="panel final-content">
- <div class="panel final-content">
-  <div class="big-heart">💜</div>
-  <div class="eyebrow">✦ para ti ✦</div>
-  <h2 class="final-title">Legendary Lovers</h2>
+ <div class="panel final-content">
+  <div class="big-heart">💜</div>
+  <div class="eyebrow">✦ para ti ✦</div>
+  <h2 class="final-title">Legendary Lovers</h2>
 <img src="surpresa.jpg" alt="Uma fotografia especial" style="width: 100%; max-width: 400px; display: block; margin: 0 auto 25px; border-radius: 15px;">
-  <div class="quote-card">“We can't married now,but if i give you a ring?.” 💍💜<br>Essa sera a pequena prova do meu amor pra si.<br>Legendary lovers, para sempre. Eu te amo. Para sempre.</div>
-  <p class="intro-note">Obrigado por estares na minha vida.</p>
+  <div class="quote-card">“We can't married now,but if i give you a ring?.” 💍💜<br>Essa sera a pequena prova do meu amor pra si.<br>Legendary lovers, para sempre. Eu te amo. Para sempre.</div>
+  <p class="intro-note">Obrigado por estares na minha vida.</p>
 <div class="heart-container">
     <svg id="wordHeartFinal" viewBox="-18 -18 36 36"></svg></div>
     <style>
@@ -1725,12 +2039,12 @@ footer{text-align:center;color:#bcaebe;font-size:.75rem;margin-top:20px}
             margin: 35px auto;
             width: 100%;
             }
-            #wordHeart {
+            #wordHeartFinal {
                 width: min(90vw, 430px);
                 overflow: visible;
                 animation: heartFloat 3s ease-in-out infinite;
                 }
-            #wordHeart text {
+            #wordHeartFinal text {
                 font-family: Georgia, serif;
                 font-size: 0.85px;
                 font-weight: bold;
@@ -4494,9 +4808,992 @@ main:has(.chapter[data-page="profile"].active) {
 #profilePhotoPlaceholder[hidden] {
     display: none !important;
 }
+
+/* ===== GALERIA: MINIATURAS COM EXPANSÃO ===== */
+
+#galleryGrid .media-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#galleryGrid .media-item small {
+    display: block;
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#galleryGrid .gallery-preview {
+    position: relative;
+    width: 100%;
+    height: 115px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #10091f;
+    transition: height .3s ease;
+}
+
+#galleryGrid .gallery-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: zoom-in;
+    transition: height .3s ease;
+}
+
+#galleryGrid .media-item.expanded .gallery-preview {
+    height: 320px;
+}
+
+#galleryGrid .media-item.expanded .gallery-photo {
+    object-fit: contain;
+}
+
+#galleryGrid .gallery-preview::after {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(transparent, rgba(10, 5, 20, .65));
+    pointer-events: none;
+}
+
+#galleryGrid .gallery-preview button {
+    position: absolute;
+    z-index: 2;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+    background: rgba(25, 12, 38, .85);
+    color: #fff;
+    border: 1px solid rgba(255, 190, 220, .55);
+    backdrop-filter: blur(6px);
+}
+
+#galleryGrid .media-item > button {
+    max-width: 100%;
+}
+
+/* ===== MÚSICAS: FICHAS COM EXPANSÃO INDIVIDUAL ===== */
+
+#musicList .music-file-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    transition: all .3s ease;
+}
+
+#musicList .music-file-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+#musicList .music-file-header span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#musicList .music-file-preview {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    overflow: hidden;
+    transition: grid-template-rows .3s ease, opacity .3s ease;
+}
+
+#musicList .music-file-preview audio {
+    width: 100%;
+    min-width: 0;
+}
+
+#musicList .music-file-card.expanded .music-file-preview {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+#musicList .music-file-card > button:last-child {
+    align-self: flex-start;
+}
+
+#musicList .music-file-card:not(.expanded) .music-file-preview {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    #musicList .music-file-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #musicList .music-file-header button {
+        width: 100%;
+    }
+}
+
+/* ===== MEMÓRIAS ESPECIAIS: CARTÕES COM EXPANSÃO ===== */
+
+.special-memory-card .special-memory-preview {
+    position: relative;
+    width: 100%;
+    height: 115px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #10091f;
+    transition: height .3s ease;
+}
+
+.special-memory-card .special-memory-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: height .3s ease;
+}
+
+.special-memory-card .special-memory-preview::after {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(
+        transparent,
+        rgba(10, 5, 20, .65)
+    );
+    pointer-events: none;
+}
+
+.special-memory-card .special-memory-preview button {
+    position: absolute;
+    z-index: 2;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+    background: rgba(25, 12, 38, .85);
+    color: #fff;
+    border: 1px solid rgba(255, 190, 220, .55);
+    backdrop-filter: blur(6px);
+}
+
+.special-memory-card .special-memory-content p,
+.special-memory-card .special-memory-content .media-tools {
+    display: none;
+}
+
+.special-memory-card.expanded .special-memory-preview {
+    height: 320px;
+}
+
+.special-memory-card.expanded .special-memory-preview img {
+    object-fit: contain;
+}
+
+.special-memory-card.expanded .special-memory-content p,
+.special-memory-card.expanded .special-memory-content .media-tools {
+    display: block;
+}
+
+.special-memory-card.expanded .special-memory-content .media-tools {
+    display: flex;
+}
+
+@media (max-width: 480px) {
+    .special-memory-card .special-memory-preview {
+        height: 110px;
+    }
+
+    .special-memory-card.expanded .special-memory-preview {
+        height: 280px;
+    }
+}
+
+/* ===== VÍDEO FINAL: CARTÃO COM EXPANSÃO ===== */
+
+.final-video-card {
+    width: 100%;
+    margin: 18px auto;
+}
+
+.final-video-preview {
+    position: relative;
+    width: 100%;
+    height: 115px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #080411;
+    transition: height .3s ease;
+}
+
+.final-video-preview video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: height .3s ease;
+}
+
+.final-video-preview button {
+    position: absolute;
+    z-index: 2;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: rgba(25, 12, 38, .9);
+    color: #fff;
+    border: 1px solid rgba(255, 190, 220, .55);
+}
+
+.final-video-card.expanded .final-video-preview {
+    height: min(65vh, 480px);
+}
+
+.final-video-card.expanded .final-video-preview video {
+    object-fit: contain;
+}
+
+@media (max-width: 480px) {
+    .final-video-preview {
+        height: 110px;
+    }
+
+    .final-video-card.expanded .final-video-preview {
+        height: 320px;
+    }
+}
+
+/* ===== FOTOGRAFIA FINAL: CARTÃO COM EXPANSÃO ===== */
+
+.final-photo-card {
+    width: 100%;
+    margin: 18px auto;
+}
+
+.final-photo-preview {
+    position: relative;
+    width: 100%;
+    height: 115px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #080411;
+    transition: height .3s ease;
+}
+
+.final-photo-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: zoom-in;
+}
+
+.final-photo-preview button {
+    position: absolute;
+    z-index: 2;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: rgba(25, 12, 38, .9);
+    color: #fff;
+    border: 1px solid rgba(255, 190, 220, .55);
+}
+
+.final-photo-card.expanded .final-photo-preview {
+    height: min(65vh, 480px);
+}
+
+.final-photo-card.expanded .final-photo-preview img {
+    object-fit: contain;
+}
+
+/* Respeitar o atributo hidden nos dois cartões */
+
+#finalVideo[hidden],
+#finalPhoto[hidden],
+#toggleFinalVideo[hidden],
+#toggleFinalPhoto[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .final-photo-preview {
+        height: 110px;
+    }
+
+    .final-photo-card.expanded .final-photo-preview {
+        height: 320px;
+    }
+}
+
+/* ===== MEMÓRIAS: MOSTRAR APENAS A DATA E O BOTÃO ===== */
+
+.special-memory-card .special-memory-preview {
+    height: auto;
+    overflow: visible;
+    background: transparent;
+    border-radius: 0;
+}
+
+.special-memory-card .special-memory-preview img,
+.special-memory-card .special-memory-no-image {
+    display: none;
+}
+
+.special-memory-card .special-memory-preview button {
+    position: static;
+    transform: none;
+    margin: 0;
+}
+
+.special-memory-card .special-memory-content h3,
+.special-memory-card .special-memory-content p,
+.special-memory-card .special-memory-content .media-tools {
+    display: none;
+}
+
+/* Ao expandir, mostrar todos os detalhes */
+
+.special-memory-card.expanded .special-memory-preview {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+    background: #10091f;
+    border-radius: 12px;
+}
+
+.special-memory-card.expanded .special-memory-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.special-memory-card.expanded .special-memory-no-image {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.special-memory-card.expanded .special-memory-preview button {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.special-memory-card.expanded .special-memory-content h3,
+.special-memory-card.expanded .special-memory-content p {
+    display: block;
+}
+
+.special-memory-card.expanded .special-memory-content .media-tools {
+    display: flex;
+}
+
+/* ===== OUR DAYS — MEMÓRIAS COMPACTAS ===== */
+
+.special-memory-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 18px;
+    background: rgba(153, 105, 174, 0.12);
+    border: 1px solid rgba(226, 169, 232, 0.25);
+}
+
+/* Data sempre visível */
+
+.special-memory-date {
+    display: block;
+    color: #ead8f5;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Botão com as cores do tema */
+
+.special-memory-toggle {
+    align-self: flex-start;
+    padding: 9px 16px;
+    border-radius: 12px;
+    color: #ffe0f0;
+    background: linear-gradient(135deg, #713b91, #a64d83);
+    border: 1px solid rgba(255, 190, 220, 0.4);
+    box-shadow: 0 3px 12px rgba(166, 77, 131, 0.2);
+    cursor: pointer;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.special-memory-toggle:hover {
+    background: linear-gradient(135deg, #8750a8, #c05b98);
+    transform: translateY(-2px);
+}
+
+/* Detalhes inicialmente escondidos */
+
+.special-memory-content {
+    display: none;
+    padding-top: 8px;
+}
+
+.special-memory-card.expanded .special-memory-content {
+    display: block;
+}
+
+.special-memory-content h3 {
+    color: #ffe0f0;
+    margin: 10px 0;
+}
+
+.special-memory-content p {
+    color: #d8c7df;
+    line-height: 1.6;
+}
+
+/* Fotografia apenas quando existe */
+
+.special-memory-content img {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+/* ===== OUR RULES — CARTÕES COMPACTOS ===== */
+
+.rule-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.rule-card h3 {
+    width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.rule-card .special-memory-toggle {
+    align-self: flex-start;
+}
+
+.rule-details {
+    display: none;
+    width: 100%;
+}
+
+.rule-card.expanded .rule-details {
+    display: block;
+}
+
+.rule-details p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.rule-details .rule-actions {
+    margin-top: 18px;
+}
+
+/* ===== ANIMATIONS — CARTÕES SIMPLIFICADOS ===== */
+
+.animation-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 18px;
+    text-align: left;
+}
+
+/* Mostrar apenas o título e o botão */
+
+.animation-card img,
+.animation-card .animation-cover-placeholder,
+.animation-card p {
+    display: none !important;
+}
+
+.animation-card h3 {
+    margin: 0;
+    color: #ff91c4;
+    overflow-wrap: anywhere;
+}
+
+.animation-card button {
+    width: 100%;
+    margin-top: 0;
+}
+
+/* ===== COSMIC JOURNEY — ISOLAMENTO VISUAL ===== */
+
+#cosmicJourneyOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow: hidden;
+    background: #020014;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+#cosmicJourneyOverlay[hidden] {
+    display: none !important;
+}
+
+#cosmicJourneyOverlay *,
+#cosmicJourneyOverlay *::before,
+#cosmicJourneyOverlay *::after {
+    box-sizing: border-box;
+}
+
+#cosmicSpace {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+#cosmicIntro {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: #000;
+    text-align: center;
+    padding: 20px;
+}
+
+#cosmicReady {
+    color: #fff;
+    font-size: clamp(28px, 6vw, 55px);
+    text-shadow: 0 0 15px #9b5cff, 0 0 30px #397bff;
+}
+
+#cosmicStartButton {
+    display: none;
+    padding: 15px 35px;
+    border: 2px solid #a66bff;
+    border-radius: 40px;
+    background: linear-gradient(90deg, #452080, #174c9b);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #844dff;
+}
+
+#cosmicCloseButton {
+    position: absolute;
+    z-index: 100;
+    top: 18px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #c5a0ff;
+    border-radius: 50%;
+    background: rgba(25, 12, 50, .9);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* FIM DA PREPARAÇÃO INICIAL */
+/* ===== CAIXA MISTERIOSA ===== */
+
+#cosmicMysteryBox {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.cosmic-box-container {
+    position: relative;
+    width: 150px;
+    height: 120px;
+    margin-top: 20px;
+    z-index: 2;
+}
+
+.cosmic-box-body {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #b68aff;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #30105d, #111d62);
+    box-shadow: 0 0 25px #824cff;
+}
+
+.cosmic-box-body span {
+    font-size: 40px;
+    color: #fff;
+    text-shadow: 0 0 15px #a66bff;
+}
+
+.cosmic-box-lid {
+    position: absolute;
+    top: 10px;
+    left: -7px;
+    width: 164px;
+    height: 28px;
+    border: 3px solid #c5a0ff;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #54258d, #263a91);
+    transform-origin: left bottom;
+    z-index: 3;
+}
+
+.cosmic-box-light {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: #8c43ff;
+    filter: blur(90px);
+    opacity: 0.5;
+}
+
+#cosmicMysteryBox.shake .cosmic-box-container {
+    animation: cosmicShake 0.13s infinite;
+}
+
+@keyframes cosmicShake {
+    0% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(-5px, 2px) rotate(-3deg); }
+    50% { transform: translate(5px, -2px) rotate(3deg); }
+    75% { transform: translate(-4px, -2px) rotate(-2deg); }
+    100% { transform: translate(0, 0) rotate(0); }
+}
+
+#cosmicMysteryBox.open .cosmic-box-lid {
+    animation: cosmicOpenLid 0.8s forwards;
+}
+
+@keyframes cosmicOpenLid {
+    to {
+        transform: translateY(-65px) rotate(-25deg);
+    }
+}
+
+/* ===== UNIVERSO ===== */
+
+#cosmicUniverse {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: none;
+    overflow: hidden;
+}
+
+.cosmic-universe-title {
+    position: absolute;
+    top: 7%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(23px, 5vw, 42px);
+    color: #d9c1ff;
+    text-shadow: 0 0 15px #8d4dff;
+}
+
+/* ===== PLANETAS ===== */
+
+#cosmicPlanets {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.cosmic-planet {
+    position: absolute;
+    border-radius: 50%;
+    box-shadow:
+        inset -12px -10px 20px rgba(0,0,0,0.5),
+        0 0 25px rgba(150,100,255,0.5);
+}
+
+.cosmic-planet-one {
+    width: 75px;
+    height: 75px;
+    left: 15%;
+    top: 25%;
+    background: linear-gradient(135deg, #a96cff, #372080);
+}
+
+.cosmic-planet-two {
+    width: 110px;
+    height: 110px;
+    right: 13%;
+    top: 40%;
+    background: linear-gradient(135deg, #49d5ff, #17458b);
+}
+
+.cosmic-planet-three {
+    width: 55px;
+    height: 55px;
+    left: 60%;
+    bottom: 12%;
+    background: linear-gradient(135deg, #ff8bd7, #7b267d);
+}
+
+/* ===== PERSONAGEM COSMIC JOURNEY ===== */
+
+#cosmicAstronaut {
+    position: absolute;
+    left: 10%;
+    top: 60%;
+    width: 90px;
+    height: 130px;
+    transform: translate(-50%, -50%);
+    transition: left 2s ease, top 2s ease;
+    z-index: 3;
+    animation: cosmicFloatCharacter 3s ease-in-out infinite;
+}
+
+@keyframes cosmicFloatCharacter {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -15px; }
+}
+
+#cosmicAstronaut .pirate-character {
+    position: relative;
+    width: 90px;
+    height: 125px;
+}
+
+#cosmicAstronaut .hat {
+    position: absolute;
+    top: 0;
+    left: 15px;
+    width: 65px;
+    height: 30px;
+    z-index: 5;
+}
+
+#cosmicAstronaut .hat-top {
+    position: absolute;
+    top: 0;
+    left: 12px;
+    width: 42px;
+    height: 24px;
+    border-radius: 50% 50% 15% 15%;
+    background: #e9b84f;
+    border: 2px solid #8a5420;
+}
+
+#cosmicAstronaut .hat-brim {
+    position: absolute;
+    bottom: 0;
+    width: 65px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d69b35;
+    border: 2px solid #8a5420;
+}
+
+#cosmicAstronaut .character-head {
+    position: absolute;
+    top: 25px;
+    left: 23px;
+    width: 44px;
+    height: 42px;
+}
+
+#cosmicAstronaut .character-hair {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: #382016;
+}
+
+#cosmicAstronaut .character-face {
+    position: absolute;
+    inset: 5px 2px 0;
+    border-radius: 45%;
+    background: #f0bd91;
+}
+
+#cosmicAstronaut .eye {
+    position: absolute;
+    top: 13px;
+    width: 4px;
+    height: 5px;
+    border-radius: 50%;
+    background: #171020;
+}
+
+#cosmicAstronaut .left-eye {
+    left: 10px;
+}
+
+#cosmicAstronaut .right-eye {
+    right: 10px;
+}
+
+#cosmicAstronaut .smile {
+    position: absolute;
+    left: 15px;
+    bottom: 8px;
+    width: 12px;
+    height: 6px;
+    border-bottom: 2px solid #9b3545;
+    border-radius: 50%;
+}
+
+#cosmicAstronaut .character-body {
+    position: absolute;
+    top: 66px;
+    left: 23px;
+    width: 44px;
+    height: 38px;
+    border-radius: 12px 12px 8px 8px;
+    background: #c83243;
+    border: 2px solid #7f1828;
+}
+
+#cosmicAstronaut .character-arm {
+    position: absolute;
+    top: 70px;
+    width: 13px;
+    height: 32px;
+    border-radius: 10px;
+    background: #f0bd91;
+}
+
+#cosmicAstronaut .left-arm {
+    left: 12px;
+    transform: rotate(20deg);
+}
+
+#cosmicAstronaut .right-arm {
+    right: 12px;
+    transform: rotate(-20deg);
+}
+
+#cosmicAstronaut .character-leg {
+    position: absolute;
+    top: 99px;
+    width: 15px;
+    height: 25px;
+    border-radius: 5px;
+    background: #293c81;
+}
+
+#cosmicAstronaut .left-leg {
+    left: 25px;
+}
+
+#cosmicAstronaut .right-leg {
+    right: 25px;
+}
+
+/* ===== MENSAGENS ===== */
+
+#cosmicMessage {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+    width: min(85%, 750px);
+    min-height: 65px;
+    padding: 18px;
+    border: 1px solid rgba(180,130,255,0.7);
+    border-radius: 15px;
+    background: rgba(12, 5, 40, 0.85);
+    color: white;
+    text-align: center;
+    font-size: clamp(16px, 3vw, 23px);
+    line-height: 1.5;
+    box-shadow: 0 0 20px rgba(130,70,255,0.4);
+    z-index: 5;
+}
+
+/* ===== CORAÇÃO FINAL ===== */
+
+#cosmicUniverse .final-heart {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(65px, 15vw, 130px);
+    animation: cosmicHeartBeat 1s infinite;
+    filter: drop-shadow(0 0 25px #ff3b8d);
+}
+
+@keyframes cosmicHeartBeat {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* ===== RESPONSIVIDADE COSMIC JOURNEY ===== */
+
+@media (max-width: 600px) {
+
+    #cosmicUniverse .cosmic-planet-one {
+        left: 5%;
+        top: 20%;
+    }
+
+    #cosmicUniverse .cosmic-planet-two {
+        right: 3%;
+        top: 35%;
+    }
+
+    #cosmicAstronaut {
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+
+    #cosmicMessage {
+        bottom: 5%;
+        padding: 14px;
+    }
+
+    #cosmicCloseButton {
+        top: 12px;
+        right: 12px;
+    }
+}
                     </style>
 
-
+ <style>
 /* ==============================
    EMOTIONAL SUPPORT PACKAGES
 ============================== */
@@ -4651,6 +5948,8 @@ main:has(.chapter[data-page="profile"].active) {
   }
 }
 
+</style>
+
 
                     <script>
                         const svg = document.getElementById("wordHeartFinal");
@@ -4670,15 +5969,39 @@ main:has(.chapter[data-page="profile"].active) {
                             }
                             </script>
                 
-  <div class="actions"><button class="btn secondary" id="homeBtn">Voltar ao início</button><button class="btn" id="restartStoryBtn">Recomeçar ✨</button></div>
- </div>
+  <div class="actions"><button class="btn secondary" id="homeBtn">Voltar ao início</button><button class="btn" id="restartStoryBtn">Recomeçar ✨</button></div>
+ </div>
 </div></section>
 
 <section class="chapter" data-page="video"><div class="panel">
  <div class="eyebrow">✦ um momento especial ✦</div><h2>Uma pequena lembrança em movimento</h2>
  <p class="intro-note">Adiciona aqui o vídeo que queres mostrar depois da última mensagem.</p>
  <div class="media-tools"><label class="btn" for="videoPicker">＋ Escolher vídeo</label><input id="videoPicker" type="file" accept="video/*"></div>
- <video id="finalVideo" class="final-media" controls playsinline hidden></video>
+ <div class="final-video-card" id="finalVideoCard">
+
+    <div class="final-video-preview">
+
+        <video
+            id="finalVideo"
+            class="final-media"
+            controls
+            playsinline
+            hidden
+        ></video>
+
+        <button
+            type="button"
+            id="toggleFinalVideo"
+            class="btn secondary"
+            aria-expanded="false"
+            hidden
+        >
+            Descrição / Ver mais
+        </button>
+
+    </div>
+
+</div>
  <p class="media-note" id="videoNote">Ainda não foi escolhido um vídeo.</p>
  <div class="actions"><button class="btn secondary" data-go-page="6">← Mensagem final</button><button class="btn" id="toFinalPhoto">Continuar →</button></div>
 </div></section>
@@ -4686,7 +6009,30 @@ main:has(.chapter[data-page="profile"].active) {
  <div class="eyebrow">✦ uma fotografia para guardar ✦</div><h2>A nossa fotografia</h2>
  <p class="intro-note">Escolhe a fotografia que aparecerá depois do vídeo e antes do coração de palavras.</p>
  <div class="media-tools"><label class="btn" for="finalPhotoPicker">＋ Escolher fotografia</label><input id="finalPhotoPicker" type="file" accept="image/*"></div>
- <img id="finalPhoto" class="final-media" alt="Fotografia especial" hidden>
+ <div class="final-photo-card" id="finalPhotoCard">
+
+    <div class="final-photo-preview">
+
+        <img
+            id="finalPhoto"
+            class="final-media"
+            alt="Fotografia especial"
+            hidden
+        >
+
+        <button
+            type="button"
+            id="toggleFinalPhoto"
+            class="btn secondary"
+            aria-expanded="false"
+            hidden
+        >
+            Descrição / Ver mais
+        </button>
+
+    </div>
+
+</div>
  <p class="media-note" id="finalPhotoNote">Ainda não foi escolhida uma fotografia.</p>
  <div class="actions"><button class="btn secondary" data-go-page="video">← Vídeo</button><button class="btn" id="toWordHeart">Desenhar o coração →</button></div>
 </div></section>
@@ -6927,19 +8273,28 @@ function renderRules() {
 
     grid.innerHTML = '';
 
-    relationshipRules.forEach((rule, index) => {
+    relationshipRules.forEach(rule => {
+
         const card = document.createElement('article');
         card.className = 'rule-card';
 
-        const number = document.createElement('span');
-        number.className = 'rule-number';
-        number.textContent = String(index + 1).padStart(2, '0');
-
+        // TÍTULO — sempre visível
         const title = document.createElement('h3');
         title.textContent = rule.title;
 
+        // BOTÃO DE EXPANSÃO
+        const toggleButton = document.createElement('button');
+        toggleButton.type = 'button';
+        toggleButton.className = 'btn special-memory-toggle';
+        toggleButton.textContent = 'Descrição / Ver mais';
+        toggleButton.setAttribute('aria-expanded', 'false');
+
+        // CONTEÚDO — inicialmente recolhido
+        const content = document.createElement('div');
+        content.className = 'rule-details';
+
         const description = document.createElement('p');
-        description.textContent = rule.description;
+        description.textContent = rule.description || '';
 
         const actions = document.createElement('div');
         actions.className = 'rule-actions';
@@ -6956,7 +8311,22 @@ function renderRules() {
         deleteButton.addEventListener('click', () => deleteRule(rule.id));
 
         actions.append(editButton, deleteButton);
-        card.append(number, title, description, actions);
+        content.append(description, actions);
+
+        toggleButton.addEventListener('click', () => {
+            const expanded = card.classList.toggle('expanded');
+
+            toggleButton.textContent = expanded
+                ? 'Ver menos'
+                : 'Descrição / Ver mais';
+
+            toggleButton.setAttribute(
+                'aria-expanded',
+                String(expanded)
+            );
+        });
+
+        card.append(title, toggleButton, content);
         grid.appendChild(card);
     });
 }
@@ -7348,14 +8718,479 @@ function objectURL(item){if(!urls.has(item.id))urls.set(item.id,URL.createObject
 function renderDots(){dots.innerHTML='';['intro','menu','1','2','3','4','5','gallery','music','rules','6','video','finalPhoto','wordHeart'].forEach(k=>{const d=document.createElement('span');d.className='dot'+(k===current?' active':'');dots.appendChild(d)})}
 function updateProgress(){progress.style.width=(completed.size/TOTAL*100)+'%';progressText.textContent=`${completed.size} de ${TOTAL} capítulos concluídos`}
 function typeStory(section){const story=section.querySelector('.story');if(!story)return;story.querySelectorAll('p').forEach((p,i)=>{if(p.dataset.typed==='yes')return;const full=p.textContent;p.textContent='';p.classList.add('typing');let j=0;const speed= Math.max(12,Math.min(30,900/Math.max(full.length,1)));function tick(){p.textContent=full.slice(0,j);j++;if(j<=full.length){setTimeout(tick,speed)}else{p.dataset.typed='yes';p.classList.remove('typing')}}setTimeout(tick,i*180)})}
-function showPage(key, fromHistory = false){const next=pages.find(p=>p.dataset.page===String(key));if(!next)return;// Registar a navegação sem criar entradas duplicadas ao usar Voltar
+// ===== CONTROLO DA DATA DE ANIVERSÁRIO =====
+
+function getMaputoDate(date = new Date()) {
+    return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Maputo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).format(date);
+}
+function isBirthdayAvailable(date = getMaputoDate()) {
+    return date === '2027-01-02';
+}
+
+function isBirthdayExpired(date = getMaputoDate()) {
+    return date > '2027-01-02';
+}
+
+// Disponibilizar funções de aniversário para diagnóstico
+window.getMaputoDate = getMaputoDate;
+window.isBirthdayAvailable = isBirthdayAvailable;
+window.isBirthdayExpired = isBirthdayExpired;
+
+// ===== VISIBILIDADE DO BOTÃO DE ANIVERSÁRIO =====
+
+function updateBirthdayMenuCard(date = getMaputoDate()) {
+    const birthdayCard = document.getElementById('birthdayMenuCard');
+    if (!birthdayCard) return;
+
+    birthdayCard.hidden = !isBirthdayAvailable(date);
+}
+window.updateBirthdayMenuCard = updateBirthdayMenuCard;
+window.ensureBirthdaySpecialDay = ensureBirthdaySpecialDay;
+window.saveSpecialDays = saveSpecialDays;
+
+// Verificar a data ao iniciar a aplicação
+updateBirthdayMenuCard();
+
+// ===== ATUALIZAÇÃO AUTOMÁTICA DO ANIVERSÁRIO =====
+
+setInterval(() => {
+
+    // Atualizar a visibilidade do cartão no menu
+    updateBirthdayMenuCard();
+
+    // Atualizar a galeria se estiver aberta
+    if (current === 'animations') {
+        renderAnimations();
+    }
+
+}, 30000);
+
+// Atualizar também quando a aplicação voltar a ficar visível
+document.addEventListener('visibilitychange', () => {
+
+    if (!document.hidden) {
+
+        // Atualizar o cartão de aniversário
+        updateBirthdayMenuCard();
+
+        // Atualizar a galeria se estiver aberta
+        if (current === 'animations') {
+            renderAnimations();
+        }
+
+    }
+
+});
+// ===== CONTAGEM DE ANIVERSÁRIO =====
+
+function startBirthdayCounter() {
+
+    const giftArea = document.getElementById('birthdayGiftArea');
+    const giftButton = document.getElementById('birthdayGiftButton');
+    const counter = document.getElementById('birthdayCounter');
+    const counterNumber = document.getElementById('birthdayCounterNumber');
+    const letter = document.getElementById('birthdayLetter');
+
+    if (!giftArea || !giftButton || !counter || !counterNumber || !letter) {
+        console.error('Elementos da surpresa de aniversário não encontrados.');
+        return;
+    }
+
+    giftButton.disabled = true;
+    giftArea.hidden = true;
+
+    counter.hidden = false;
+    letter.hidden = true;
+
+    let number = 0;
+    counterNumber.textContent = number;
+
+    const countInterval = setInterval(() => {
+
+        number++;
+        counterNumber.textContent = number;
+
+        if (number >= 16) {
+
+            clearInterval(countInterval);
+
+           setTimeout(() => {
+
+    counter.hidden = true;
+    letter.hidden = false;
+
+    // Iniciar a escrita automática da carta
+    typeBirthdayLetter();
+
+}, 900);
+
+        }
+
+    }, 400);
+
+}
+
+// Abrir a caixa e iniciar a contagem
+document.getElementById('birthdayGiftButton')
+    ?.addEventListener('click', startBirthdayCounter);
+    // ===== CONTEÚDO DA CARTA DE ANIVERSÁRIO =====
+
+const birthdayLetterText = `2/01/2027
+
+Hoje você faz 16 anos e isso é muito muito bom, é mais um aniversário mas um pouquinho diferente porque estou aqui consigo (não literalmente), primeiro ti desejo um feliz aniversário, espero que tenhas um dia inesquecível e muito muito muito bom, que caiam sobre si várias e várias bençãos, que Deus ilumine sempre os seus caminhos e sempre ti permita alcançar todos os seus objetivos e sonhos. Mais uma vez te agradecer por fazeres parte da vida, eu não esperava que ia me apaixonar por si, não mesmo, e nem tinha planos amorosos, mas aí você chegou pra mudar tudo isso, e hoje não passo um dia sequer sem dizer que te amo, por um lado isso ainda é estranho e por outro é muito bom saber que amo alguém que corresponde aos meus sentimentos, desde que percebi que gostava de si, você tornou cada momento da minha vida consigo é uma memória incrível que guardo em minha mente e espero nunca nunca nunca esquecer, eu não quero esquecer e nem um dia dizer que amei tanto aquela menina, eu quero um dia poder dizer que te amo como na adolescência e nunca vou parar de amar, até porque hoje você da cor (roxa) a minha vida e a cada dia que acordo fico pensando e se ela estivesse aqui? oque poderia acontecer? “quem me dera poder abraçar ela”, “quem me dera poder estar com ela”, eu só penso em como eu quero ficar consigo até crescermos e um dia podermos casar vivermos juntos, sentir seu apoio e alcançar tudo que quero e pretendo ao seu lado, hoje eu escolho você pra estar na minha vida e amanhã também espero poder fazer essa mesma escolha, espero um dia dizer que conheci ela aos 15 e até hoje eu a amo como nunca amei ninguém, e poder vivenciar maravilhas ao seu lado, é ao seu lado que eu quero ficar e mais uma vez digo hoje eu escolho você e espero no futuro também fazer a mesma escolha sem nem pestanejar, isso porque eu te amo Mileide, eu amo e amo e amo e amo tanto a si, nunca duvide disso, eu te amo💜💜 e feliz aniversário 🎂🎂 (23/12/2026).
+
+Sabe é estranho tar a escrever isso, me sinto estranho mesmo, não imaginei que um dia faria algo assim, mais um motivo para ti parabenizar, digo além do fato de fazeres 16 anos hoje, conseguiste me fazer dizer e fazer coisas que pra mim eram impossíveis, enfím. Eu poderia pedir que não mudasses nada em si, mas mudanças são inevitaveis e por isso quero pedir-te para que mudes pra uma versão muito mais melhor mas nunca deixes esse seu amor, respeito, carrinho, paciênia e amizade com aqueles que são proximos de si, que nessa sua nova versão tenha um pacote especial carregada dos seus ciúmes, da sua timídez e do seu amor em especial por mim, que a Mileide de agora não seja apagada, mas com base nela surja uma versão mais forte, determinada, persistente, decisiva e amorosa, e que também sempre saiba que eu a amo muito 💜💜 e mais uma vez feliz aniversário🎂🎂(25/12/2026).
+
+From the start (00:58 – 01:12) | Lover girl (00:28 – 00:55)
+
+Valentine (01:52 – 02:18) | The visitor (00:42 – 01:40)
+
+Need me (00:35 – 00:55) | Die on this hill (01:18 – 01:40)
+
+Love is embarrassing (00:35 – 00:58) | Lacy (00:45 – 01:05)
+
+Stress Relief (01:06 – 01:21) | Harvey (toda)
+
+(29/12/2026)
+
+FELÍZ ANIVERSÁRIO`;
+
+// ===== EFEITO DE ESCRITA DA CARTA =====
+
+// ===== EFEITO DE ESCRITA DA CARTA =====
+
+function typeBirthdayLetter() {
+
+    const content = document.getElementById('birthdayLetterContent');
+    const continueButton = document.getElementById('birthdayContinueButton');
+
+    if (!content || !continueButton) return;
+
+    content.textContent = '';
+    content.classList.add('typing');
+
+    // Esconder o botão enquanto a carta está a ser escrita
+    continueButton.hidden = true;
+
+    let position = 0;
+
+    const typingSpeed = 90;
+
+    const typingInterval = setInterval(() => {
+
+        content.textContent += birthdayLetterText.charAt(position);
+
+        position++;
+
+        if (position >= birthdayLetterText.length) {
+
+            clearInterval(typingInterval);
+
+            content.classList.remove('typing');
+
+            // Mostrar o botão apenas quando a carta terminar
+            continueButton.hidden = false;
+
+        }
+
+    }, typingSpeed);
+
+}
+
+// ===== FINAL DA SURPRESA: FOGOS DE ARTIFÍCIO =====
+
+function startBirthdayFinale() {
+
+    const letter = document.getElementById('birthdayLetter');
+    const finale = document.getElementById('birthdayFinale');
+    const canvas = document.getElementById('birthdayFireworksCanvas');
+
+    if (!letter || !finale || !canvas) return;
+
+    letter.hidden = true;
+    finale.hidden = false;
+
+    const ctx = canvas.getContext('2d');
+
+    if (!ctx) return;
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    canvas.width = width * window.devicePixelRatio;
+    canvas.height = height * window.devicePixelRatio;
+
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+    let particles = [];
+    let running = true;
+    const startTime = performance.now();
+
+    function createFirework() {
+
+        const x = Math.random() * width;
+        const y = Math.random() * height * 0.65;
+        const colors = ['#ff78b7', '#d9a7ff', '#ffffff', '#ffd166'];
+
+        const color = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+        for (let i = 0; i < 45; i++) {
+
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 1 + Math.random() * 4;
+
+            particles.push({
+                x,
+                y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                life: 1,
+                color
+            });
+
+        }
+    }
+
+    function animateFireworks(time) {
+
+        if (!running) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (time - startTime < 5000 && Math.random() < 0.08) {
+            createFirework();
+        }
+
+        particles.forEach(particle => {
+
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+
+            particle.vy += 0.025;
+            particle.life -= 0.012;
+
+            ctx.globalAlpha = Math.max(0, particle.life);
+            ctx.fillStyle = particle.color;
+
+            ctx.beginPath();
+            ctx.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+
+        });
+
+        particles = particles.filter(particle => particle.life > 0);
+
+        ctx.globalAlpha = 1;
+
+        if (time - startTime < 6500) {
+            requestAnimationFrame(animateFireworks);
+        } else {
+            running = false;
+            ctx.clearRect(0, 0, width, height);
+        }
+
+    }
+
+    createFirework();createFirework();
+requestAnimationFrame(animateFireworks);
+
+// Encerrar o espetáculo e preparar uma nova reprodução
+setTimeout(() => {
+
+    running = false;
+    ctx.clearRect(0, 0, width, height);
+
+    finale.hidden = true;
+
+    const giftArea = document.getElementById('birthdayGiftArea');
+    const giftButton = document.getElementById('birthdayGiftButton');
+    const counter = document.getElementById('birthdayCounter');
+    const letterContent = document.getElementById('birthdayLetterContent');
+    const continueButton = document.getElementById('birthdayContinueButton');
+
+    if (giftArea) giftArea.hidden = false;
+    if (giftButton) giftButton.disabled = false;
+    if (counter) counter.hidden = true;
+    if (letterContent) letterContent.textContent = '';
+
+}, 7000);
+
+}
+
+// ===== BOTÃO PARA MOSTRAR A MENSAGEM FINAL =====
+
+const birthdayContinueButton = document.getElementById('birthdayContinueButton');
+
+if (birthdayContinueButton) {
+
+    birthdayContinueButton.addEventListener('click', () => {
+
+        birthdayContinueButton.hidden = true;
+
+        startBirthdayFinale();
+
+    });
+
+}
+
+// ===== REPRODUZIR ANIMAÇÃO DE ANIVERSÁRIO =====
+
+// Permitir reproduções guardadas na galeria Animations
+let birthdayReplayMode = false;
+
+// ===== ANIMAÇÕES GUARDADAS =====
+
+const savedAnimations = [
+    {
+        id: 'birthday-2027',
+        title: 'JÁ SÃO 16! — Feliz aniversário',
+        date: '2027-01-02',
+        cover: 'birthday-cover.jpg',
+        type: 'birthday'
+    },
+    {
+    id: 'cosmic-journey',
+    title: 'Cosmic Journey ❤️',
+    date: '2026-12-30',
+    cover: '',
+    type: 'cosmic'
+}
+];
+window.savedAnimations = savedAnimations;
+window.playBirthdayAnimation = playBirthdayAnimation;
+
+// ===== MOSTRAR ANIMAÇÕES GUARDADAS =====
+
+function renderAnimations() {
+    const grid = document.getElementById('animationsGrid');
+
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    // Data actual em Maputo
+    const today = getMaputoDate();
+
+    // Mostrar a surpresa apenas a partir de 2 de Janeiro de 2027
+    const visibleAnimations = savedAnimations.filter(animation => {
+        if (animation.type === 'birthday') {
+            return today >= animation.date;
+        }
+
+        return true;
+    });
+
+    if (visibleAnimations.length === 0) {
+        grid.innerHTML = `
+            <p class="intro-note">
+                Ainda não existem animações disponíveis. ♡
+            </p>
+        `;
+        return;
+    }
+
+    visibleAnimations.forEach(animation => {
+
+        const card = document.createElement('article');
+        card.className = 'animation-card';
+
+        const title = document.createElement('h3');
+        title.textContent = animation.title;
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn secondary';
+        button.textContent = '▶ Reproduzir animação';
+
+       button.addEventListener('click', () => {
+
+    if (animation.type === 'birthday') {
+
+        playBirthdayAnimation();
+
+    }
+
+    else if (animation.type === 'cosmic') {
+
+        playCosmicJourney();
+
+    }
+
+});
+
+        card.append(title, button);
+        grid.appendChild(card);
+    });
+}
+// ===== REPRODUZIR ANIMAÇÃO DE ANIVERSÁRIO =====
+
+function playBirthdayAnimation() {
+
+    const giftArea = document.getElementById('birthdayGiftArea');
+    const giftButton = document.getElementById('birthdayGiftButton');
+    const counter = document.getElementById('birthdayCounter');
+    const letter = document.getElementById('birthdayLetter');
+    const finale = document.getElementById('birthdayFinale');
+    const letterContent = document.getElementById('birthdayLetterContent');
+        const continueButton = document.getElementById('birthdayContinueButton');
+
+    if (!giftArea || !giftButton || !counter || !letter || !finale || !letterContent) {
+        console.error('Não foi possível preparar a animação.');
+        return;
+    }
+
+    // Repor todos os elementos
+    giftArea.hidden = false;
+    giftButton.disabled = false;
+    counter.hidden = true;
+    letter.hidden = true;
+    finale.hidden = true;
+
+    letterContent.textContent = '';
+    letterContent.classList.remove('typing');
+    if (continueButton) {
+    continueButton.hidden = true;
+}
+
+    // Autorizar temporariamente a abertura da página
+    birthdayReplayMode = true;
+
+try {
+    showPage('birthday');
+} finally {
+    birthdayReplayMode = false;
+}
+}
+
+function showPage(key, fromHistory = false){    // Proteger o acesso à surpresa de aniversário
+    updateBirthdayMenuCard();
+
+    if (
+    String(key) === 'birthday' &&
+    !isBirthdayAvailable() &&
+    !birthdayReplayMode
+) {
+    notify('Esta surpresa ainda não está disponível. ♡');
+    return;
+}
+
+    const next=pages.find(p=>p.dataset.page===String(key));if(!next)return;// Registar a navegação sem criar entradas duplicadas ao usar Voltar
 if (!fromHistory && String(key) !== String(current)) {
     history.pushState(
         { legendaryLoversPage: true, page: String(key) },
         '',
         location.href
     );
-}const old=pages.find(p=>p.dataset.page===String(current));if(old&&old!==next){old.classList.add('leaving');setTimeout(()=>old.classList.remove('active','leaving'),210)}next.classList.remove('leaving');next.classList.add('active');current=String(key);if(/^[1-5]$/.test(current)){completed.add(Number(current));updateProgress();try{localStorage.setItem('legendary_lovers_progress',JSON.stringify([...completed]))}catch(e){}typeStory(next)}renderDots();window.scrollTo({top:0,behavior:'smooth'});if(current==='gallery')renderGallery();
+}const old=pages.find(p=>p.dataset.page===String(current));if(old&&old!==next){old.classList.add('leaving');setTimeout(()=>old.classList.remove('active','leaving'),210)}next.classList.remove('leaving');next.classList.add('active');current=String(key);if(/^[1-5]$/.test(current)){completed.add(Number(current));updateProgress();try{localStorage.setItem('legendary_lovers_progress',JSON.stringify([...completed]))}catch(e){}typeStory(next)}renderDots();window.scrollTo({top:0,behavior:'smooth'});if(current==='gallery')renderGallery();if (current === 'animations') {
+    renderAnimations();
+}
 
 if(current==='music')renderMusic();
 
@@ -7374,40 +9209,185 @@ window.addEventListener('popstate', (event) => {
     }
 });
 
-function addToGallery(item){const grid=$('galleryGrid');if(grid.querySelector('.media-note'))grid.innerHTML='';const card=document.createElement('div');card.className='media-item';const img=document.createElement('img');img.src = item.cloud ? item.url : objectURL(item);;img.alt=item.name;img.addEventListener('click',()=>openLightbox(img.src,item.name));const cap=document.createElement('small');cap.textContent=item.name;const del=document.createElement('button');del.textContent='Remover';del.addEventListener('click',async()=>{if (!(await requireLogin())) return;if (item.cloud) {
-  await deleteCloudMedia(item);
-  await announceMediaChange('fotos');
-} else {
-  await deleteMedia(item.id);
-  urls.delete(item.id);
-};card.remove();photoItems=photoItems.filter(x=>x.id!==item.id);if(!photoItems.length)grid.innerHTML='<p class="media-note">Ainda não adicionaste fotografias.</p>'});card.append(img,cap,del);grid.append(card)}
+function addToGallery(item) {
+    const grid = $('galleryGrid');
+
+    if (grid.querySelector('.media-note')) {
+        grid.innerHTML = '';
+    }
+
+    const card = document.createElement('div');
+    card.className = 'media-item';
+
+    const cap = document.createElement('small');
+    cap.textContent = item.name;
+
+    const preview = document.createElement('div');
+    preview.className = 'gallery-preview';
+
+    const img = document.createElement('img');
+    img.src = item.cloud ? item.url : objectURL(item);
+    img.alt = item.name;
+    img.className = 'gallery-photo';
+
+    img.addEventListener('click', () =>
+        openLightbox(img.src, item.name)
+    );
+
+    const toggleButton = document.createElement('button');
+    toggleButton.type = 'button';
+    toggleButton.textContent = 'Descrição / Ver mais';
+    toggleButton.className = 'btn secondary';
+    toggleButton.setAttribute('aria-expanded', 'false');
+
+    toggleButton.addEventListener('click', () => {
+        const expanded = card.classList.toggle('expanded');
+
+        toggleButton.textContent = expanded
+            ? 'Ver menos'
+            : 'Descrição / Ver mais';
+
+        toggleButton.setAttribute(
+            'aria-expanded',
+            String(expanded)
+        );
+    });
+
+    preview.append(img, toggleButton);
+
+    const del = document.createElement('button');
+    del.textContent = 'Remover';
+
+    del.addEventListener('click', async () => {
+        if (!(await requireLogin())) return;
+
+        if (item.cloud) {
+            await deleteCloudMedia(item);
+            await announceMediaChange('fotos');
+        } else {
+            await deleteMedia(item.id);
+            urls.delete(item.id);
+        }
+
+        card.remove();
+
+        photoItems = photoItems.filter(
+            x => x.id !== item.id
+        );
+
+        if (!photoItems.length) {
+            grid.innerHTML =
+                '<p class="media-note">Ainda não adicionaste fotografias.</p>';
+        }
+    });
+
+    card.append(cap, preview, del);
+    grid.append(card);
+}
+
 function renderGallery(){const grid=$('galleryGrid');grid.innerHTML='';if(!photoItems.length){grid.innerHTML='<p class="media-note">Ainda não adicionaste fotografias.</p>';return}photoItems.forEach(addToGallery)}
-async function renderMusic(){const select=$('musicSelect'),list=$('musicList');select.innerHTML='';list.innerHTML='';if(!audioItems.length){select.innerHTML='<option value="">Nenhuma música adicionada</option>';return}audioItems.forEach(item=>{const o=document.createElement('option');o.value=item.id;o.textContent=item.name;select.append(o);const row=document.createElement('div');row.className='player-row';const name=document.createElement('span');name.textContent=item.name;name.style.flex='1';const del=document.createElement('button');del.textContent='Remover';del.addEventListener('click', async () => {
-  if (!(await requireLogin())) return;
-  try {
-    if ($('playlistAudio').dataset.item === String(item.id)) {
-      $('playlistAudio').pause();
-      $('playlistAudio').removeAttribute('src');
-      $('playlistAudio').load();
+async function renderMusic() {
+    const select = $('musicSelect');
+    const list = $('musicList');
+
+    select.innerHTML = '';
+    list.innerHTML = '';
+
+    if (!audioItems.length) {
+        select.innerHTML =
+            '<option value="">Nenhuma música adicionada</option>';
+        return;
     }
 
-    if (item.cloud) {
-      await deleteCloudMedia(item);
-      await announceMediaChange('musicas');
-    } else {
-      await deleteMedia(item.id);
-      urls.delete(item.id);
-    }
+    audioItems.forEach(item => {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = item.name;
+        select.append(option);
 
-    audioItems = audioItems.filter(x => x.id !== item.id);
-    renderMusic();
-    notify('Música removida com sucesso!');
-  } catch (error) {
-    console.error('Erro ao remover música:', error);
-    notify('Não foi possível remover a música.');
-  }
-});;row.append(name,del);list.append(row)})}
+        const row = document.createElement('div');
+        row.className = 'player-row music-file-card';
 
+        const header = document.createElement('div');
+        header.className = 'music-file-header';
+
+        const name = document.createElement('span');
+        name.textContent = '🎵 ' + item.name;
+        name.style.flex = '1';
+
+        const preview = document.createElement('div');
+        preview.className = 'music-file-preview';
+
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.preload = 'none';
+        audio.src = item.cloud ? item.url : objectURL(item);
+
+        const toggleButton = document.createElement('button');
+        toggleButton.type = 'button';
+        toggleButton.className = 'btn secondary';
+        toggleButton.textContent = 'Descrição / Ver mais';
+        toggleButton.setAttribute('aria-expanded', 'false');
+
+        toggleButton.addEventListener('click', () => {
+            const expanded = row.classList.toggle('expanded');
+
+            toggleButton.textContent = expanded
+                ? 'Ver menos'
+                : 'Descrição / Ver mais';
+
+            toggleButton.setAttribute(
+                'aria-expanded',
+                String(expanded)
+            );
+        });
+
+        preview.append(audio);
+
+        const del = document.createElement('button');
+        del.textContent = 'Remover';
+
+        del.addEventListener('click', async () => {
+            if (!(await requireLogin())) return;
+
+            try {
+                if (
+                    $('playlistAudio').dataset.item === String(item.id)
+                ) {
+                    $('playlistAudio').pause();
+                    $('playlistAudio').removeAttribute('src');
+                    $('playlistAudio').load();
+                }
+
+                audio.pause();
+
+                if (item.cloud) {
+                    await deleteCloudMedia(item);
+                    await announceMediaChange('musicas');
+                } else {
+                    await deleteMedia(item.id);
+                    urls.delete(item.id);
+                }
+
+                audioItems = audioItems.filter(
+                    x => x.id !== item.id
+                );
+
+                renderMusic();
+
+                notify('Música removida com sucesso!');
+
+            } catch (error) {
+                console.error('Erro ao remover música:', error);
+                notify('Não foi possível remover a música.');
+            }
+        });
+
+        header.append(name, toggleButton);
+        row.append(header, preview, del);
+        list.append(row);
+    });
+}
 // ===== IDENTIFICAÇÃO DO DISPOSITIVO =====
 
 const NOTIFICATION_DEVICE_KEY =
@@ -7626,6 +9606,87 @@ const SPECIAL_DAYS_KEY = 'legendary_lovers_special_days';
 
 let specialDays = [];
 
+// ===== GUARDAR O ANIVERSÁRIO EM OUR SPECIAL DAYS =====
+
+async function ensureBirthdaySpecialDay(
+    today = getMaputoDate(),
+    dryRun = false
+) {
+
+    if (today <= '2027-01-02') return;
+
+    const birthdayId = 'birthday-special-day-2027';
+
+    const alreadyExists = specialDays.some(day =>
+        day.id === birthdayId
+    );
+
+    if (alreadyExists) return;
+
+    const previousDays = [...specialDays];
+
+    if (dryRun) {
+    return {
+        wouldAdd: true,
+        birthdayId,
+        date: '2027-01-02'
+    };
+}
+
+    specialDays.push({
+        id: birthdayId,
+        title: '16.º Aniversário ♡',
+        date: '2027-01-02',
+        description: 'Um dia especial que merece ficar guardado para sempre.',
+        image: ''
+    });
+
+    const saved = await saveSpecialDays();
+
+    if (!saved) {
+        specialDays = previousDays;
+        return;
+    }
+
+    renderSpecialDays();
+
+}
+
+window.testBirthdayDuplicate = async function () {
+    const id = 'birthday-special-day-2027';
+
+    const alreadyExists = specialDays.some(day =>
+        day.id === id
+    );
+
+    if (!alreadyExists) {
+        specialDays.push({
+            id,
+            title: '16.º Aniversário ♡',
+            date: '2027-01-02',
+            description: 'Teste temporário',
+            image: ''
+        });
+    }
+
+    const result = await ensureBirthdaySpecialDay(
+        '2027-01-03',
+        true
+    );
+
+    const count = specialDays.filter(day =>
+        day.id === id
+    ).length;
+
+    if (!alreadyExists) {
+        specialDays = specialDays.filter(day =>
+            day.id !== id
+        );
+    }
+
+    return { result, count };
+};
+
 function loadSpecialDays() {
     try {
         const saved = localStorage.getItem(SPECIAL_DAYS_KEY);
@@ -7768,6 +9829,8 @@ specialDaysChannel = supabaseClient
 
             if (saveError) throw saveError;
         }
+
+                await ensureBirthdaySpecialDay();
 
         renderSpecialDays();
 
@@ -7966,67 +10029,168 @@ function renderSpecialDays() {
             '<p class="special-empty">Ainda não existem datas futuras registadas. ♡</p>';
     }
 
-    futureDays.forEach(day => {
-        const remaining = getDaysRemaining(day.date);
-        const card = document.createElement('article');
 
-        card.className = 'special-day-card';
+futureDays.forEach(day => {
 
-        const title = document.createElement('h3');
-        title.textContent = day.title;
+    const remaining = getDaysRemaining(day.date);
 
-        const description = document.createElement('p');
-        description.textContent = day.description || '';
+    const card = document.createElement('article');
+    card.className = 'special-memory-card';
 
-        const countdown = document.createElement('span');
-        countdown.className = 'special-countdown';
-        countdown.textContent = remaining === 0
-            ? 'É hoje! ♡'
-            : `Faltam ${remaining} dias ♡`;
+    // DATA — sempre visível
+    const date = document.createElement('small');
+    date.className = 'special-memory-date';
+    date.textContent = new Date(day.date + 'T00:00:00')
+        .toLocaleDateString('pt-PT');
 
-        const actions = createSpecialDayActions(day);
+    // CONTADOR — sempre visível
+    const countdown = document.createElement('span');
+    countdown.className = 'special-countdown';
+    countdown.textContent = remaining === 0
+        ? 'É hoje! ♡'
+        : `Faltam ${remaining} dias ♡`;
 
-        card.append(title, description, countdown, actions);
-        upcomingList.append(card);
+    // BOTÃO DE EXPANSÃO
+    const toggleButton = document.createElement('button');
+    toggleButton.type = 'button';
+    toggleButton.className = 'btn special-memory-toggle';
+    toggleButton.textContent = 'Descrição / Ver mais';
+    toggleButton.setAttribute('aria-expanded', 'false');
+
+    // CONTEÚDO RECOLHIDO
+    const content = document.createElement('div');
+    content.className = 'special-memory-content';
+
+    const title = document.createElement('h3');
+    title.textContent = day.title;
+
+    const description = document.createElement('p');
+    description.textContent = day.description || '';
+
+    // Fotografia apenas quando existe
+    if (day.image) {
+
+        const img = document.createElement('img');
+        img.src = day.image;
+        img.alt = day.title;
+        img.loading = 'lazy';
+
+        img.addEventListener('click', () =>
+            openLightbox(img.src, day.title)
+        );
+
+        img.onerror = () => img.remove();
+
+        content.append(img);
+    }
+
+    content.append(
+        title,
+        description,
+        createSpecialDayActions(day)
+    );
+
+    toggleButton.addEventListener('click', () => {
+
+        const expanded = card.classList.toggle('expanded');
+
+        toggleButton.textContent = expanded
+            ? 'Ver menos'
+            : 'Descrição / Ver mais';
+
+        toggleButton.setAttribute(
+            'aria-expanded',
+            String(expanded)
+        );
+
     });
+
+    card.append(
+        date,
+        countdown,
+        toggleButton,
+        content
+    );
+
+    upcomingList.append(card);
+
+});
+
 
     if (!pastDays.length) {
         memoryList.innerHTML =
             '<p class="special-empty">As nossas próximas memórias ainda estão por acontecer. ♡</p>';
     }
+pastDays.forEach(day => {
 
-    pastDays.forEach(day => {
-        const card = document.createElement('article');
-        card.className = 'special-memory-card';
+    const card = document.createElement('article');
+    card.className = 'special-memory-card';
 
-        if (day.image) {
-            const img = document.createElement('img');
-            img.src = day.image;
-            img.alt = day.title;
-            img.loading = 'lazy';
-            img.onerror = () => img.remove();
-            card.append(img);
-        }
+    // DATA — sempre visível
+    const date = document.createElement('small');
+    date.className = 'special-memory-date';
+    date.textContent = new Date(day.date + 'T00:00:00')
+        .toLocaleDateString('pt-PT');
 
-        const content = document.createElement('div');
-        content.className = 'special-memory-content';
+    // BOTÃO — imediatamente abaixo da data
+    const toggleButton = document.createElement('button');
+    toggleButton.type = 'button';
+    toggleButton.className = 'btn special-memory-toggle';
+    toggleButton.textContent = 'Descrição / Ver mais';
+    toggleButton.setAttribute('aria-expanded', 'false');
 
-        const title = document.createElement('h3');
-        title.textContent = day.title;
+    // DETALHES — inicialmente recolhidos
+    const content = document.createElement('div');
+    content.className = 'special-memory-content';
 
-        const description = document.createElement('p');
-        description.textContent = day.description || '';
+    const title = document.createElement('h3');
+    title.textContent = day.title;
 
-        const date = document.createElement('small');
-        date.textContent = new Date(day.date + 'T00:00:00')
-            .toLocaleDateString('pt-PT');
+    const description = document.createElement('p');
+    description.textContent = day.description || '';
 
-        content.append(title, description, date,
-            createSpecialDayActions(day));
+    // Só adiciona a fotografia quando realmente existe
+    if (day.image) {
 
-        card.append(content);
-        memoryList.append(card);
+        const img = document.createElement('img');
+        img.src = day.image;
+        img.alt = day.title;
+        img.loading = 'lazy';
+
+        img.addEventListener('click', () =>
+            openLightbox(img.src, day.title)
+        );
+
+        img.onerror = () => img.remove();
+
+        content.append(img);
+    }
+
+    content.append(
+        title,
+        description,
+        createSpecialDayActions(day)
+    );
+
+    toggleButton.addEventListener('click', () => {
+
+        const expanded = card.classList.toggle('expanded');
+
+        toggleButton.textContent = expanded
+            ? 'Ver menos'
+            : 'Descrição / Ver mais';
+
+        toggleButton.setAttribute(
+            'aria-expanded',
+            String(expanded)
+        );
+
     });
+
+    card.append(date, toggleButton, content);
+    memoryList.append(card);
+
+});
 
     $('specialDayForm').addEventListener('submit', saveSpecialDay);
     $('cancelSpecialEdit').addEventListener('click', resetSpecialDayForm);
@@ -8339,14 +10503,99 @@ $('playSelected').addEventListener('click',async()=>{const item=audioItems.find(
   a.dataset.item = String(item.id);
 }try{await a.play()}catch(e){notify('O navegador não conseguiu reproduzir este ficheiro. Tenta tocar novamente.')}});
 $('stopSelected').addEventListener('click',()=>{$('playlistAudio').pause()});
-$('videoPicker').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const v=$('finalVideo');if(v.dataset.url)URL.revokeObjectURL(v.dataset.url);const u=URL.createObjectURL(f);v.dataset.url=u;v.src=u;v.hidden=false;$('videoNote').textContent=f.name});
-$('finalPhotoPicker').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=$('finalPhoto');if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);const u=URL.createObjectURL(f);img.dataset.url=u;img.src=u;img.hidden=false;$('finalPhotoNote').textContent=f.name});
-$('toFinalPhoto').addEventListener('click',()=>showPage('finalPhoto'));
+$('videoPicker').addEventListener('change', e => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const video = $('finalVideo');
+    const toggleButton = $('toggleFinalVideo');
+
+    if (video.dataset.url) {
+        URL.revokeObjectURL(video.dataset.url);
+    }
+
+    const url = URL.createObjectURL(file);
+
+    video.dataset.url = url;
+    video.src = url;
+    video.hidden = false;
+
+    toggleButton.hidden = false;
+    toggleButton.textContent = 'Descrição / Ver mais';
+    toggleButton.setAttribute('aria-expanded', 'false');
+
+    $('finalVideoCard').classList.remove('expanded');
+
+    $('videoNote').textContent = file.name;
+});
+$('toggleFinalVideo').addEventListener('click', () => {
+
+    const card = $('finalVideoCard');
+    const button = $('toggleFinalVideo');
+
+    const expanded = card.classList.toggle('expanded');
+
+    button.textContent = expanded
+        ? 'Ver menos'
+        : 'Descrição / Ver mais';
+
+    button.setAttribute(
+        'aria-expanded',
+        String(expanded)
+    );
+
+});
+$('finalPhotoPicker').addEventListener('change', e => {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const img = $('finalPhoto');
+    const toggleButton = $('toggleFinalPhoto');
+
+    if (img.dataset.url) {
+        URL.revokeObjectURL(img.dataset.url);
+    }
+
+    const url = URL.createObjectURL(file);
+
+    img.dataset.url = url;
+    img.src = url;
+    img.hidden = false;
+
+    toggleButton.hidden = false;
+    toggleButton.textContent = 'Descrição / Ver mais';
+    toggleButton.setAttribute('aria-expanded', 'false');
+
+    $('finalPhotoCard').classList.remove('expanded');
+
+    $('finalPhotoNote').textContent = file.name;
+
+});
+$('toggleFinalPhoto').addEventListener('click', () => {
+
+    const card = $('finalPhotoCard');
+    const button = $('toggleFinalPhoto');
+
+    const expanded = card.classList.toggle('expanded');
+
+    button.textContent = expanded
+        ? 'Ver menos'
+        : 'Descrição / Ver mais';
+
+    button.setAttribute(
+        'aria-expanded',
+        String(expanded)
+    );
+
+});
 $('toWordHeart').addEventListener('click',()=>{showPage('wordHeart');drawWordHeart()});
 $('backToStart').addEventListener('click',()=>showPage('intro'));
 $('lightboxClose').addEventListener('click',closeLightbox);$('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
-function drawWordHeart(){const svg=$('wordHeart');if(svg.dataset.drawn)return;svg.dataset.drawn='yes';const NS='http://www.w3.org/2000/svg';const words=['Eu te amo','I love you','Je t’aime','Te amo','Ich liebe dich','Ti amo','愛してる','사랑해','Я тебя люблю','أنا أحبك','我爱你','Kocham cię','Aşkım','Seni seviyorum','Eu te amo'];const path=[];for(let t=0;t<Math.PI*2;t+=.035){const x=16*Math.pow(Math.sin(t),3),y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));path.push([300+x*13,250+y*12])}const poly=document.createElementNS(NS,'polyline');poly.setAttribute('points',path.map(p=>p.join(',')).join(' '));poly.setAttribute('fill','none');poly.setAttribute('stroke','#ff9fca');poly.setAttribute('stroke-width','2');poly.setAttribute('stroke-dasharray','2600');poly.setAttribute('stroke-dashoffset','2600');poly.style.filter='drop-shadow(0 0 5px #ff9fca)';poly.style.animation='drawline 5s ease forwards';svg.append(poly);const style=document.createElementNS(NS,'style');style.textContent='@keyframes drawline{to{stroke-dashoffset:0}}';svg.append(style);let i=0;const timer=setInterval(()=>{if(i>=words.length){clearInterval(timer);return}const p=path[Math.floor(i/(words.length-1)*(path.length-1))];const text=document.createElementNS(NS,'text');text.setAttribute('x',p[0]);text.setAttribute('y',p[1]);text.setAttribute('fill',i%2?'#d8c4ff':'#ffd0e4');text.setAttribute('font-size','13');text.setAttribute('font-family','DM Sans, sans-serif');text.setAttribute('text-anchor','middle');text.textContent=words[i];svg.append(text);text.style.opacity='0';text.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,fill:'forwards'});i++},330)}
+function drawWordHeart(){const svg=$('wordHeart');if(svg.dataset.drawn)return;svg.dataset.drawn='yes';const NS='http://www.w3.org/2000/svg';const words=['Eu te amo','I love you','Je t’aime','Te amo','Ich liebe dich','Ti amo','愛してる','사랑해','Я тебя люблю',"أنا أحبك",'我爱你','Kocham cię','Aşkım','Seni seviyorum','Eu te amo'];const path=[];for(let t=0;t<Math.PI*2;t+=.035){const x=16*Math.pow(Math.sin(t),3),y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));path.push([300+x*13,250+y*12])}const poly=document.createElementNS(NS,'polyline');poly.setAttribute('points',path.map(p=>p.join(',')).join(' '));poly.setAttribute('fill','none');poly.setAttribute('stroke','#ff9fca');poly.setAttribute('stroke-width','2');poly.setAttribute('stroke-dasharray','2600');poly.setAttribute('stroke-dashoffset','2600');poly.style.filter='drop-shadow(0 0 5px #ff9fca)';poly.style.animation='drawline 5s ease forwards';svg.append(poly);const style=document.createElementNS(NS,'style');style.textContent='@keyframes drawline{to{stroke-dashoffset:0}}';svg.append(style);let i=0;const timer=setInterval(()=>{if(i>=words.length){clearInterval(timer);return}const p=path[Math.floor(i/(words.length-1)*(path.length-1))];const text=document.createElementNS(NS,'text');text.setAttribute('x',p[0]);text.setAttribute('y',p[1]);text.setAttribute('fill',i%2?'#d8c4ff':'#ffd0e4');text.setAttribute('font-size','13');text.setAttribute('font-family','DM Sans, sans-serif');text.setAttribute('text-anchor','middle');text.textContent=words[i];svg.append(text);text.style.opacity='0';text.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,fill:'forwards'});i++},330)}
 function createParticle(){if(!heartsOn)return;const p=document.createElement('span');p.className='particle';p.textContent=['♡','♥','ღ','✧','💗'][Math.floor(Math.random()*5)];p.style.left=Math.random()*100+'%';p.style.fontSize=(13+Math.random()*23)+'px';p.style.animationDuration=(9+Math.random()*10)+'s';p.style.setProperty('--drift',((Math.random()-.5)*150)+'px');particles.append(p);setTimeout(()=>p.remove(),20000)}
 for(let i=0;i<16;i++)setTimeout(createParticle,i*250);setInterval(createParticle,520);
 const canvas=$('heartCanvas'),ctx=canvas.getContext('2d');function drawHeart(){const dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);ctx.scale(Math.min(w,h)/38,Math.min(w,h)/38);ctx.beginPath();for(let t=0;t<=Math.PI*2;t+=.025){const x=16*Math.pow(Math.sin(t),3),y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));if(t===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.strokeStyle='rgba(255,159,202,.65)';ctx.lineWidth=.7;ctx.shadowColor='#ff9fca';ctx.shadowBlur=7;ctx.stroke();ctx.restore()}
@@ -9113,6 +11362,94 @@ initializeSharedCoupleProfile();
 
 </script>
 
+
+<!-- ===== COSMIC JOURNEY ANIMATION ===== -->
+<div id="cosmicJourneyOverlay" hidden>
+
+    <canvas id="cosmicSpace"></canvas>
+
+    <section id="cosmicIntro">
+        <h1 id="cosmicReady"></h1>
+        <button id="cosmicStartButton" type="button">
+            Start the Journey ✨
+        </button>
+    </section>
+
+    <div id="cosmicMysteryBox">
+        <div class="cosmic-box-light"></div>
+
+        <div class="cosmic-box-container">
+            <div class="cosmic-box-lid"></div>
+            <div class="cosmic-box-body">
+                <span>?</span>
+            </div>
+        </div>
+    </div>
+
+    <main id="cosmicUniverse">
+
+        <h2 class="cosmic-universe-title">
+            Our Little Universe
+        </h2>
+
+        <div id="cosmicPlanets">
+            <div class="cosmic-planet cosmic-planet-one"></div>
+            <div class="cosmic-planet cosmic-planet-two"></div>
+            <div class="cosmic-planet cosmic-planet-three"></div>
+        </div>
+
+        <div id="cosmicAstronaut">
+
+    <div class="pirate-character">
+
+        <!-- CHAPÉU -->
+        <div class="hat">
+            <div class="hat-top"></div>
+            <div class="hat-brim"></div>
+        </div>
+
+        <!-- CABEÇA -->
+        <div class="character-head">
+            <div class="character-hair"></div>
+
+            <div class="character-face">
+                <div class="eye left-eye"></div>
+                <div class="eye right-eye"></div>
+                <div class="smile"></div>
+            </div>
+        </div>
+
+        <!-- CORPO -->
+        <div class="character-body"></div>
+
+        <!-- BRAÇOS -->
+        <div class="character-arm left-arm"></div>
+        <div class="character-arm right-arm"></div>
+
+        <!-- PERNAS -->
+        <div class="character-leg left-leg"></div>
+        <div class="character-leg right-leg"></div>
+
+    </div>
+
+</div>
+
+        <div id="cosmicMessage"></div>
+
+    </main>
+
+    <button
+        type="button"
+        id="cosmicCloseButton"
+        aria-label="Fechar animação"
+    >
+        ✕
+    </button>
+
+</div>
+<!-- ===== END COSMIC JOURNEY ===== -->
+
+
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
@@ -9124,6 +11461,856 @@ if ('serviceWorker' in navigator) {
     }
   });
 }
-</script>
 
+// ==========================================
+// COSMIC JOURNEY — MOTOR DA ANIMAÇÃO
+// ==========================================
+
+let cosmicPhase = 'idle';
+let cosmicAfterExplosion = 'idle';
+let cosmicAnimationFrame = null;
+let cosmicTypingTimer = null;
+let cosmicMessageTimer = null;
+let cosmicTimers = [];
+
+let cosmicStars = [];
+let cosmicComets = [];
+let cosmicParticles = [];
+
+let cosmicCurrentMessage = 0;
+let cosmicWidth = 0;
+let cosmicHeight = 0;
+
+const cosmicMessages = [
+    "Como Luffy procura o One Piece, eu procuro você.",
+    "You are the best thing that has happened in my life.",
+    "Quando nos separamos, a saudade que sinto de ti é imensa. Não consigo deixar de pensar em ti nem por um segundo.",
+    "Your smell is so nice that it stays in my mind even when we are far apart.",
+    "I like you.",
+    "I want you.",
+    "I miss you.",
+    "I LOVE YOU ❤️"
+];
+
+// Elementos exclusivos da Cosmic Journey
+const cosmicOverlay = document.getElementById('cosmicJourneyOverlay');
+const cosmicCanvas = document.getElementById('cosmicSpace');
+const cosmicIntro = document.getElementById('cosmicIntro');
+const cosmicReady = document.getElementById('cosmicReady');
+const cosmicStartButton = document.getElementById('cosmicStartButton');
+const cosmicMysteryBox = document.getElementById('cosmicMysteryBox');
+const cosmicUniverse = document.getElementById('cosmicUniverse');
+const cosmicAstronaut = document.getElementById('cosmicAstronaut');
+const cosmicMessage = document.getElementById('cosmicMessage');
+
+const cosmicCtx = cosmicCanvas
+    ? cosmicCanvas.getContext('2d')
+    : null;
+    // ==========================================
+// COSMIC JOURNEY — FUNDO ESPACIAL
+// ==========================================
+
+function cosmicResizeCanvas() {
+
+    if (!cosmicCanvas || !cosmicCtx) return;
+
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    cosmicWidth = window.innerWidth;
+    cosmicHeight = window.innerHeight;
+
+    cosmicCanvas.width = cosmicWidth * pixelRatio;
+    cosmicCanvas.height = cosmicHeight * pixelRatio;
+
+    cosmicCanvas.style.width = cosmicWidth + 'px';
+    cosmicCanvas.style.height = cosmicHeight + 'px';
+
+    cosmicCtx.setTransform(
+        pixelRatio, 0,
+        0, pixelRatio,
+        0, 0
+    );
+}
+
+function cosmicCreateStars() {
+
+    cosmicStars = [];
+
+    const totalStars = Math.min(
+        220,
+        Math.floor((cosmicWidth * cosmicHeight) / 4500)
+    );
+
+    for (let i = 0; i < totalStars; i++) {
+
+        cosmicStars.push({
+            x: Math.random() * cosmicWidth,
+            y: Math.random() * cosmicHeight,
+            radius: Math.random() * 1.8 + 0.3,
+            alpha: Math.random() * 0.8 + 0.2,
+            speed: Math.random() * 0.02 + 0.005
+        });
+
+    }
+}
+
+function cosmicDrawStars() {
+
+    if (!cosmicCtx) return;
+
+    cosmicStars.forEach(star => {
+
+        star.alpha += star.speed;
+
+        if (star.alpha >= 1 || star.alpha <= 0.2) {
+            star.speed *= -1;
+        }
+
+        cosmicCtx.beginPath();
+
+        cosmicCtx.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+
+        cosmicCtx.fillStyle =
+            `rgba(255,255,255,${star.alpha})`;
+
+        cosmicCtx.fill();
+
+    });
+}
+
+// ==========================================
+// COSMIC JOURNEY — COMETAS
+// ==========================================
+
+function cosmicCreateComet(
+    startX,
+    startY,
+    targetX,
+    targetY,
+    color
+) {
+    return {
+        x: startX,
+        y: startY,
+        startX,
+        startY,
+        targetX,
+        targetY,
+        progress: 0,
+        speed: 0.012,
+        color,
+        trail: []
+    };
+}
+
+function cosmicDrawComet(comet) {
+
+    if (comet.progress < 1) {
+        comet.progress += comet.speed;
+    }
+
+    const t = Math.min(comet.progress, 1);
+
+    comet.x = comet.startX +
+        (comet.targetX - comet.startX) * t;
+
+    comet.y = comet.startY +
+        (comet.targetY - comet.startY) * t;
+
+    comet.trail.push({
+        x: comet.x,
+        y: comet.y
+    });
+
+    if (comet.trail.length > 20) {
+        comet.trail.shift();
+    }
+
+    for (let i = 0; i < comet.trail.length; i++) {
+
+        const point = comet.trail[i];
+        const alpha = i / comet.trail.length;
+
+        cosmicCtx.beginPath();
+
+        cosmicCtx.arc(
+            point.x,
+            point.y,
+            2 + alpha * 4,
+            0,
+            Math.PI * 2
+        );
+
+        cosmicCtx.fillStyle = comet.color;
+        cosmicCtx.globalAlpha = alpha * 0.7;
+        cosmicCtx.fill();
+    }
+
+    cosmicCtx.globalAlpha = 1;
+
+    cosmicCtx.save();
+
+    cosmicCtx.shadowBlur = 25;
+    cosmicCtx.shadowColor = comet.color;
+
+    cosmicCtx.beginPath();
+
+    cosmicCtx.arc(
+        comet.x,
+        comet.y,
+        6,
+        0,
+        Math.PI * 2
+    );
+
+    cosmicCtx.fillStyle = '#ffffff';
+    cosmicCtx.fill();
+
+    cosmicCtx.restore();
+
+    return comet.progress >= 1;
+}
+
+// ==========================================
+// COSMIC JOURNEY — DESENHAR COMETAS
+// ==========================================
+
+function cosmicDrawComets() {
+
+    if (cosmicComets.length === 0) {
+        return false;
+    }
+
+    let allArrived = true;
+
+    cosmicComets.forEach(comet => {
+
+        const arrived = cosmicDrawComet(comet);
+
+        if (!arrived) {
+            allArrived = false;
+        }
+
+    });
+
+    return allArrived;
+}
+
+// ==========================================
+// COSMIC JOURNEY — MOTOR DE DESENHO
+// ==========================================
+
+// ==========================================
+// COSMIC JOURNEY — MOTOR DE DESENHO
+// ==========================================
+
+// ==========================================
+// COSMIC JOURNEY — MOTOR DAS FASES
+// ==========================================
+
+function cosmicAnimate() {
+
+    if (!cosmicCtx || cosmicPhase === 'idle') {
+        cosmicAnimationFrame = null;
+        return;
+    }
+
+    // Limpar o canvas
+cosmicCtx.clearRect(
+    0,
+    0,
+    cosmicWidth,
+    cosmicHeight
+);
+
+// Desenhar o fundo espacial
+const spaceGradient = cosmicCtx.createRadialGradient(
+    cosmicWidth / 2,
+    cosmicHeight / 2,
+    0,
+    cosmicWidth / 2,
+    cosmicHeight / 2,
+    Math.max(cosmicWidth, cosmicHeight)
+);
+
+spaceGradient.addColorStop(0, '#10082e');
+spaceGradient.addColorStop(0.6, '#05021a');
+spaceGradient.addColorStop(1, '#020014');
+
+cosmicCtx.fillStyle = spaceGradient;
+
+cosmicCtx.fillRect(
+    0,
+    0,
+    cosmicWidth,
+    cosmicHeight
+);
+
+// Desenhar estrelas
+cosmicDrawStars();
+
+    // Movimento dos cometas
+    if (
+        cosmicPhase === 'initialComets' ||
+        cosmicPhase === 'secondComets'
+    ) {
+
+        const arrived = cosmicDrawComets();
+
+        if (arrived) {
+
+            cosmicCreateExplosion(
+                cosmicWidth / 2,
+                cosmicHeight / 2
+            );
+
+            cosmicAfterExplosion =
+                cosmicPhase === 'initialComets'
+                    ? 'ready'
+                    : 'universe';
+
+            cosmicPhase = 'explosion';
+        }
+    }
+
+    // Explosão e transição para a próxima cena
+    else if (cosmicPhase === 'explosion') {
+
+        cosmicDrawParticles();
+
+        if (cosmicParticles.length === 0) {
+
+            const nextPhase = cosmicAfterExplosion;
+
+            cosmicAfterExplosion = 'idle';
+
+            if (nextPhase === 'ready') {
+
+                cosmicIntro.style.display = 'flex';
+                cosmicShowReady();
+                cosmicPhase = 'ready';
+
+            }
+
+            else if (nextPhase === 'universe') {
+
+                cosmicShowUniverse();
+                cosmicCurrentMessage = 0;
+                cosmicShowMessage(0);
+
+            }
+        }
+    }
+
+    cosmicAnimationFrame = requestAnimationFrame(
+        cosmicAnimate
+    );
+}
+
+// ==========================================
+// COSMIC JOURNEY — INICIAR REPRODUÇÃO
+// ==========================================
+
+function playCosmicJourney() {
+
+    if (!cosmicOverlay || !cosmicCtx) {
+        console.error('Elementos da Cosmic Journey não encontrados.');
+        return;
+    }
+
+    // Limpar uma reprodução anterior
+    cosmicStopJourney();
+
+    // Mostrar a animação
+    cosmicOverlay.hidden = false;
+
+    // Preparar o canvas
+    cosmicResizeCanvas();
+    cosmicCreateStars();
+
+    // Repor os elementos visuais
+    cosmicIntro.style.display = 'none';
+    cosmicMysteryBox.style.display = 'none';
+    cosmicMysteryBox.classList.remove('shake', 'open');
+    cosmicUniverse.style.display = 'none';
+    cosmicMessage.textContent = '';
+
+    const oldHeart = cosmicUniverse.querySelector('.final-heart');
+
+    if (oldHeart) {
+        oldHeart.remove();
+    }
+
+    // Repor o botão de início
+    cosmicStartButton.disabled = false;
+    cosmicStartButton.style.display = 'none';
+
+    // Repor as mensagens e os elementos da animação
+    cosmicCurrentMessage = 0;
+    cosmicComets = [];
+    cosmicParticles = [];
+    cosmicAfterExplosion = 'idle';
+
+    // Iniciar a primeira sequência de cometas
+    cosmicLaunchInitialComets();
+
+    cosmicPhase = 'initialComets';
+
+    // Iniciar o motor
+    cosmicAnimationFrame = requestAnimationFrame(
+        cosmicAnimate
+    );
+}
+
+// Disponibilizar a reprodução da Cosmic Journey
+window.playCosmicJourney = playCosmicJourney;
+
+// ==========================================
+// COSMIC JOURNEY — REDIMENSIONAR CANVAS
+// ==========================================
+
+window.addEventListener('resize', () => {
+
+    if (!cosmicOverlay.hidden) {
+        cosmicResizeCanvas();
+    }
+
+});
+
+// ==========================================
+// COSMIC JOURNEY — MOVIMENTO DA PERSONAGEM
+// ==========================================
+
+function cosmicMoveAstronaut(messageIndex) {
+
+    const positions = [
+        { left: '20%', top: '55%' },
+        { left: '75%', top: '45%' },
+        { left: '25%', top: '35%' },
+        { left: '70%', top: '65%' },
+        { left: '50%', top: '35%' },
+        { left: '25%', top: '65%' },
+        { left: '75%', top: '30%' },
+        { left: '50%', top: '55%' }
+    ];
+
+    const position = positions[messageIndex];
+
+    if (!position || !cosmicAstronaut) return;
+
+    cosmicAstronaut.style.left = position.left;
+    cosmicAstronaut.style.top = position.top;
+}
+// ==========================================
+// COSMIC JOURNEY — PRIMEIRA COLISÃO
+// ==========================================
+
+function cosmicLaunchInitialComets() {
+
+    const centerX = cosmicWidth / 2;
+    const centerY = cosmicHeight / 2;
+
+    cosmicComets = [
+
+        cosmicCreateComet(
+            0,
+            cosmicHeight * 0.15,
+            centerX,
+            centerY,
+            '#55cfff'
+        ),
+
+        cosmicCreateComet(
+            cosmicWidth,
+            cosmicHeight * 0.85,
+            centerX,
+            centerY,
+            '#bd68ff'
+        )
+
+    ];
+}
+
+// ==========================================
+// COSMIC JOURNEY — COMETAS DA CAIXA
+// ==========================================
+
+function cosmicLaunchBoxComets() {
+
+    const centerX = cosmicWidth / 2;
+    const centerY = cosmicHeight / 2;
+
+    const boxY = cosmicHeight / 2;
+
+    cosmicComets = [
+
+        cosmicCreateComet(
+            centerX - 100,
+            boxY,
+            centerX,
+            centerY,
+            '#55cfff'
+        ),
+
+        cosmicCreateComet(
+            centerX + 100,
+            boxY,
+            centerX,
+            centerY,
+            '#bd68ff'
+        )
+
+    ];
+}
+
+// ==========================================
+// COSMIC JOURNEY — MENSAGEM INICIAL
+// ==========================================
+
+function cosmicShowReady() {
+
+    cosmicReady.textContent = '';
+
+    cosmicStartButton.style.display = 'none';
+
+    const text = 'Are you ready?';
+    let index = 0;
+
+    cosmicTypingTimer = setInterval(() => {
+
+        cosmicReady.textContent += text[index];
+
+        index++;
+
+        if (index >= text.length) {
+
+            clearInterval(cosmicTypingTimer);
+            cosmicTypingTimer = null;
+
+            cosmicStartButton.style.display = 'block';
+        }
+
+    }, 100);
+}
+
+// ==========================================
+// COSMIC JOURNEY — INICIAR VIAGEM
+// ==========================================
+
+function cosmicStartJourney() {
+
+    cosmicStartButton.disabled = true;
+    cosmicStartButton.style.display = 'none';
+
+    cosmicIntro.style.display = 'none';
+
+    cosmicMysteryBox.style.display = 'flex';
+
+    cosmicMysteryBox.classList.remove('open');
+    cosmicMysteryBox.classList.add('shake');
+
+    cosmicPhase = 'box';
+
+    // Depois de 2,2 segundos, abrir a caixa
+    cosmicTimers.push(setTimeout(() => {
+
+        cosmicMysteryBox.classList.remove('shake');
+        cosmicMysteryBox.classList.add('open');
+
+    }, 2200));
+
+    // Depois de 3,2 segundos, esconder a caixa
+    cosmicTimers.push(setTimeout(() => {
+
+        cosmicMysteryBox.style.display = 'none';
+
+        cosmicLaunchBoxComets();
+
+        cosmicPhase = 'secondComets';
+
+    }, 3200));
+}
+
+// ==========================================
+// COSMIC JOURNEY — MOSTRAR UNIVERSO
+// ==========================================
+
+function cosmicShowUniverse() {
+
+    cosmicMysteryBox.style.display = 'none';
+
+    cosmicUniverse.style.display = 'block';
+
+    cosmicAstronaut.style.left = '10%';
+    cosmicAstronaut.style.top = '60%';
+
+    cosmicMessage.textContent = '';
+
+    cosmicPhase = 'universe';
+
+}
+
+// ==========================================
+// COSMIC JOURNEY — EVENTO DO BOTÃO START
+// ==========================================
+
+if (cosmicStartButton) {
+
+    cosmicStartButton.addEventListener(
+        'click',
+        cosmicStartJourney
+    );
+
+}
+
+// ==========================================
+// COSMIC JOURNEY — LIMPAR ANIMAÇÃO
+// ==========================================
+
+// ==========================================
+// COSMIC JOURNEY — LIMPEZA COMPLETA
+// ==========================================
+
+function cosmicStopJourney() {
+
+    // Parar o ciclo de animação
+    if (cosmicAnimationFrame !== null) {
+        cancelAnimationFrame(cosmicAnimationFrame);
+        cosmicAnimationFrame = null;
+    }
+
+    // Parar os efeitos de escrita
+    if (cosmicTypingTimer !== null) {
+        clearInterval(cosmicTypingTimer);
+        cosmicTypingTimer = null;
+    }
+
+    if (cosmicMessageTimer !== null) {
+        clearTimeout(cosmicMessageTimer);
+        cosmicMessageTimer = null;
+    }
+
+    // Limpar todos os temporizadores
+    cosmicTimers.forEach(timer => clearTimeout(timer));
+    cosmicTimers = [];
+
+    // Limpar elementos da animação
+    cosmicComets = [];
+    cosmicParticles = [];
+
+    // Repor a caixa
+    cosmicMysteryBox.classList.remove('shake', 'open');
+    cosmicMysteryBox.style.display = 'none';
+
+    // Esconder o universo
+    cosmicUniverse.style.display = 'none';
+
+    // Limpar mensagens e coração
+    cosmicMessage.textContent = '';
+
+    const heart = cosmicUniverse.querySelector('.final-heart');
+
+    if (heart) {
+        heart.remove();
+    }
+
+    // Repor o botão
+    cosmicStartButton.disabled = false;
+    cosmicStartButton.style.display = 'none';
+    // Repor o ecrã inicial
+cosmicReady.textContent = '';
+cosmicIntro.style.display = 'flex';
+
+    // Repor as fases
+    cosmicCurrentMessage = 0;
+    cosmicAfterExplosion = 'idle';
+    cosmicPhase = 'idle';
+    cosmicOverlay.hidden = true;
+}
+
+// ==========================================
+// COSMIC JOURNEY — BOTÃO FECHAR
+// ==========================================
+
+const cosmicCloseButton = document.getElementById(
+    'cosmicCloseButton'
+);
+
+if (cosmicCloseButton) {
+
+    cosmicCloseButton.addEventListener('click', () => {
+
+        cosmicStopJourney();
+
+        cosmicOverlay.hidden = true;
+
+    });
+
+}
+
+// ==========================================
+// COSMIC JOURNEY — EXPLOSÕES DE PARTÍCULAS
+// ==========================================
+
+// ==========================================
+// COSMIC JOURNEY — EXPLOSÃO
+// ==========================================
+
+function cosmicCreateExplosion(x, y) {
+
+    cosmicParticles = [];
+
+    const colors = [
+        '#55cfff',
+        '#bd68ff',
+        '#ffffff',
+        '#8b5cff'
+    ];
+
+    for (let i = 0; i < 140; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 7 + 2;
+
+        cosmicParticles.push({
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            size: Math.random() * 4 + 1,
+
+            life: 1,
+
+            decay: Math.random() * 0.012 + 0.006,
+
+            color: colors[
+                Math.floor(Math.random() * colors.length)
+            ]
+        });
+    }
+}
+
+
+// ==========================================
+// DESENHAR PARTÍCULAS
+// ==========================================
+
+function cosmicDrawParticles() {
+
+    cosmicParticles.forEach(particle => {
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vx *= 0.98;
+        particle.vy *= 0.98;
+
+        particle.life -= particle.decay;
+
+        cosmicCtx.globalAlpha = Math.max(
+            0,
+            particle.life
+        );
+
+        cosmicCtx.beginPath();
+
+        cosmicCtx.arc(
+            particle.x,
+            particle.y,
+            particle.size,
+            0,
+            Math.PI * 2
+        );
+
+        cosmicCtx.fillStyle = particle.color;
+        cosmicCtx.fill();
+
+    });
+
+    cosmicCtx.globalAlpha = 1;
+
+    cosmicParticles = cosmicParticles.filter(
+        particle => particle.life > 0
+    );
+
+    return cosmicParticles.length === 0;
+}
+// ==========================================
+// COSMIC JOURNEY — MENSAGENS
+// ==========================================
+
+// ==========================================
+// COSMIC JOURNEY — SEQUÊNCIA DE MENSAGENS
+// ==========================================
+
+function cosmicShowMessage(index) {
+
+    if (index >= cosmicMessages.length) {
+        cosmicShowFinalHeart();
+        return;
+    }
+
+    cosmicMoveAstronaut(index);
+
+    clearInterval(cosmicTypingTimer);
+    clearTimeout(cosmicMessageTimer);
+
+    cosmicMessage.textContent = '';
+
+    const message = cosmicMessages[index];
+    let character = 0;
+
+    cosmicTypingTimer = setInterval(() => {
+
+        cosmicMessage.textContent += message[character];
+
+        character++;
+
+        if (character >= message.length) {
+
+            clearInterval(cosmicTypingTimer);
+            cosmicTypingTimer = null;
+
+            cosmicCurrentMessage = index;
+
+            cosmicMessageTimer = setTimeout(() => {
+
+                cosmicShowMessage(index + 1);
+
+            }, 2500);
+
+        }
+
+    }, 65);
+}
+
+// ==========================================
+// COSMIC JOURNEY — CORAÇÃO FINAL
+// ==========================================
+
+function cosmicShowFinalHeart() {
+
+    cosmicMessage.textContent = '';
+
+    const heart = document.createElement('div');
+
+    heart.className = 'final-heart';
+    heart.textContent = '❤️';
+
+    cosmicUniverse.appendChild(heart);
+
+    cosmicAstronaut.style.left = '50%';
+    cosmicAstronaut.style.top = '65%';
+
+    cosmicPhase = 'final';
+}
+</script>
 </body></html>
